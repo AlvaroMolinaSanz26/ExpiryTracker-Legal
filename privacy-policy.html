@@ -2,262 +2,1345 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Política de privacidad de ExpiryTracker.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de privacidad de ExpiryTracker: almacenamiento local, Open Food Facts, Google Forms, notificaciones y copias de seguridad de Android.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
   <title>Política de privacidad - ExpiryTracker</title>
-
   <style>
+    :root {
+      color-scheme: light dark;
+      --page: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #1769aa;
+      --accent-dark: #0f4c81;
+      --border: #d8dee4;
+      --surface: #f6f8fa;
+      --surface-strong: #eaf2fa;
+      --caution-surface: #fff4f2;
+      --caution-border: #c95c4a;
+      --max-width: 54rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #0d1117;
+        --text: #e6edf3;
+        --muted: #9da7b3;
+        --accent: #6cb6ff;
+        --accent-dark: #9ccaff;
+        --border: #30363d;
+        --surface: #161b22;
+        --surface-strong: #1b2633;
+        --caution-surface: #2a1a17;
+        --caution-border: #d47b6b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      max-width: 800px;
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: var(--max-width);
       margin: 0 auto;
-      padding: 30px 20px;
-      color: #222;
-      background: #fff;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    header {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
     h1,
-    h2 {
-      color: #222;
-      line-height: 1.3;
+    h2,
+    h3 {
+      line-height: 1.25;
     }
 
     h1 {
-      margin-bottom: 8px;
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
     }
 
     h2 {
-      margin-top: 32px;
+      margin: 2.5rem 0 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: clamp(1.35rem, 3vw, 1.6rem);
     }
 
-    .date {
-      color: #666;
-      margin-bottom: 30px;
+    h3 {
+      margin: 1.75rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 1rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
     }
 
     a {
-      color: #1769aa;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
     }
 
-    ul {
-      padding-left: 24px;
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 0.15rem;
+    }
+
+    code {
+      padding: 0.1em 0.3em;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .meta strong {
+      color: var(--text);
+    }
+
+    .lead {
+      margin: 1rem 0 0;
+      font-size: 1.05rem;
+    }
+
+    .notice,
+    .caution {
+      margin: 1.5rem 0;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 0.35rem 0.35rem 0;
+      background: var(--surface-strong);
+    }
+
+    .caution {
+      border-left-color: var(--caution-border);
+      background: var(--caution-surface);
+    }
+
+    .notice p:last-child,
+    .caution p:last-child {
+      margin-bottom: 0;
+    }
+
+    .toc {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+
+    .toc h2 {
+      margin: 0 0 0.5rem;
+      padding-top: 0;
+      border-top: 0;
+      font-size: 1rem;
+    }
+
+    .toc ul {
+      margin: 0;
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .toc li {
+      break-inside: avoid;
+      margin: 0.2rem 0;
+    }
+
+    .table-wrap {
+      margin: 1rem 0 1.5rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .table-wrap:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .table-note {
+      margin: -0.5rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      min-width: 40rem;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    caption {
+      padding: 0.75rem 1rem;
+      color: var(--muted);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--surface-strong);
+      font-size: 0.9rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th[scope="row"] {
+      font-weight: 600;
+    }
+
+    section {
+      scroll-margin-top: 1rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 40rem) {
+      main {
+        padding: 1.75rem 1rem 3rem;
+      }
+
+      .toc ul {
+        columns: 1;
+      }
+
+      table {
+        min-width: 0;
+        font-size: 0.85rem;
+      }
+
+      th,
+      td {
+        padding: 0.5rem 0.55rem;
+      }
+
+      caption {
+        padding: 0.6rem 0.7rem;
+      }
+    }
+
+    @media print {
+      .skip-link,
+      .toc {
+        display: none;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      a {
+        color: #000000;
+      }
     }
   </style>
 </head>
 
 <body>
-  <h1>Política de privacidad de ExpiryTracker</h1>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <p class="date">
-    <strong>Última actualización:</strong> 15 de octubre de 2026
-  </p>
+  <main id="contenido">
+    <header>
+      <h1>Política de privacidad de ExpiryTracker</h1>
+      <p class="meta">
+        <strong>Última actualización:</strong>
+        <time datetime="2026-12-02">2 de diciembre de 2026</time><br>
+        <strong>Ámbito:</strong> aplicación ExpiryTracker y estas páginas legales
+      </p>
+      <p class="lead">
+        ExpiryTracker te ayuda a llevar un inventario de productos y sus fechas
+        de caducidad. La aplicación funciona sin cuentas de usuario, guarda la
+        información en tu dispositivo y no tiene servidores propios ni
+        sincronización en la nube. Esta política explica con detalle qué datos
+        trata, dónde se guardan, qué sale del dispositivo y qué límites tiene.
+      </p>
+    </header>
 
-  <p>
-    ExpiryTracker es una aplicación diseñada para ayudar a los usuarios a
-    gestionar productos y sus fechas de caducidad. Esta política explica qué
-    información utiliza la aplicación y cómo se trata.
-  </p>
+    <div class="notice">
+      <p>
+        <strong>En resumen:</strong> el inventario, las fotografías, los ajustes
+        y el historial de notificaciones se guardan localmente. La aplicación no
+        los envía a servidores de ExpiryTracker, que no existen. Las únicas
+        comunicaciones que inicia la app son la consulta del código de barras y
+        la descarga de la imagen pública de un producto desde Open Food Facts.
+        Además, Android puede incluir los datos de la app en sus copias de
+        seguridad, y el formulario de comentarios se abre en un servicio externo
+        de Google.
+      </p>
+    </div>
 
-  <h2>1. Información que gestiona la aplicación</h2>
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">En esta página</h2>
+      <ul>
+        <li><a href="#responsable">Responsable y contacto</a></li>
+        <li><a href="#funcionamiento">Cómo funciona ExpiryTracker</a></li>
+        <li><a href="#datos">Datos que puede tratar la app</a></li>
+        <li><a href="#no-recopila">Qué no recopila la app</a></li>
+        <li><a href="#almacenamiento">Almacenamiento local</a></li>
+        <li><a href="#fotografias">Fotografías e imágenes</a></li>
+        <li><a href="#codigo-barras">Códigos de barras y Open Food Facts</a></li>
+        <li><a href="#google-forms">Google Forms y comentarios</a></li>
+        <li><a href="#notificaciones">Notificaciones y recordatorios</a></li>
+        <li><a href="#permisos">Permisos del dispositivo</a></li>
+        <li><a href="#transmision">Qué sale del dispositivo</a></li>
+        <li><a href="#copias">Copias de seguridad de Android</a></li>
+        <li><a href="#retencion">Retención de datos</a></li>
+        <li><a href="#eliminacion">Eliminación de datos</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#derechos">Derechos y control</a></li>
+        <li><a href="#cambios">Cambios en esta política</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
 
-  <p>
-    ExpiryTracker permite al usuario introducir y gestionar información
-    relacionada con sus productos, como:
-  </p>
+    <section id="responsable" aria-labelledby="responsable-title">
+      <h2 id="responsable-title">1. Responsable y contacto</h2>
 
-  <ul>
-    <li>Nombre del producto.</li>
-    <li>Marca y categoría, cuando estén disponibles.</li>
-    <li>Código de barras, cuando exista.</li>
-    <li>Fecha de caducidad.</li>
-    <li>Cantidad.</li>
-    <li>Ubicación de almacenamiento.</li>
-    <li>Imágenes asociadas a los productos.</li>
-  </ul>
+      <p>
+        ExpiryTracker es una aplicación desarrollada de forma independiente. El
+        responsable de la aplicación y del tratamiento de los datos descritos en
+        esta política es su desarrollador. Puedes contactar con nosotros para
+        cualquier consulta relacionada con la privacidad en:
+      </p>
 
-  <h2>2. Almacenamiento local</h2>
+      <p>
+        <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
+      </p>
 
-  <p>
-    La información del inventario se almacena localmente en el dispositivo del
-    usuario. ExpiryTracker no requiere crear una cuenta ni iniciar sesión y no
-    dispone de un servicio propio de sincronización del inventario en la nube.
-  </p>
+      <p>
+        Esta política se aplica a la aplicación ExpiryTracker y a las páginas
+        legales publicadas junto a ella. No se aplica al tratamiento que puedan
+        realizar de forma independiente Open Food Facts, Google, Android, el
+        fabricante de tu dispositivo u otros servicios que abras fuera de la
+        aplicación.
+      </p>
+    </section>
 
-  <p>
-    ExpiryTracker no utiliza actualmente el inventario local del usuario para
-    publicidad personalizada, analítica de uso o seguimiento.
-  </p>
+    <section id="funcionamiento" aria-labelledby="funcionamiento-title">
+      <h2 id="funcionamiento-title">2. Cómo funciona ExpiryTracker</h2>
 
-  <h2>3. Cámara y fotografías</h2>
+      <p>
+        ExpiryTracker es una aplicación de inventario doméstico. No requiere
+        crear una cuenta, iniciar sesión ni facilitar un correo electrónico para
+        usarla. La información que introducen los usuarios se guarda en el
+        almacenamiento interno de la aplicación, en el propio dispositivo.
+      </p>
 
-  <p>
-    La aplicación puede solicitar acceso a la cámara para escanear códigos de
-    barras y para permitir al usuario tomar fotografías que quiera asociar a
-    sus productos.
-  </p>
+      <p>
+        ExpiryTracker no dispone de servidores propios, no sincroniza el
+        inventario con la nube y no ofrece un servicio de copia de seguridad
+        remota. Tampoco vende datos ni utiliza el inventario para publicidad o
+        elaboración de perfiles.
+      </p>
 
-  <p>
-    Las fotografías asociadas a los productos se utilizan para gestionar el
-    inventario y se almacenan localmente en el dispositivo.
-  </p>
+      <p>
+        Esto no significa que ningún dato salga nunca del dispositivo. La
+        aplicación realiza una consulta externa cuando buscas un producto por su
+        código de barras y descarga imágenes públicas de Open Food Facts. Además,
+        Android puede copiar los datos de la aplicación mediante sus propias
+        copias de seguridad, y el formulario de comentarios se abre en un servicio
+        de Google. Cada caso se explica en los apartados siguientes.
+      </p>
+    </section>
 
-  <h2>4. Selección de imágenes</h2>
+    <section id="datos" aria-labelledby="datos-title">
+      <h2 id="datos-title">3. Datos que puede tratar la aplicación</h2>
 
-  <p>
-    La aplicación permite seleccionar imágenes mediante el selector de
-    imágenes del sistema para asociarlas a los productos.
-  </p>
+      <p>
+        La aplicación puede tratar las categorías que se resumen a continuación.
+        La columna «¿Sale del dispositivo?» se refiere a las comunicaciones que
+        inicia la propia aplicación, no a las copias de seguridad que gestiona
+        Android.
+      </p>
 
-  <p>
-    Las imágenes seleccionadas se utilizan dentro de la aplicación y se
-    almacenan localmente en el dispositivo. El acceso disponible depende del
-    selector del sistema y de las opciones elegidas por el usuario.
-  </p>
+      <p class="table-note">
+        En pantallas pequeñas, puedes deslizar las tablas horizontalmente para
+        ver todas las columnas.
+      </p>
 
-  <h2>5. Notificaciones</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de datos que puede tratar la aplicación">
+        <table>
+          <caption>
+            Datos de ExpiryTracker, origen, ubicación y salida del dispositivo.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Dato</th>
+              <th scope="col">Origen y contenido</th>
+              <th scope="col">Dónde se guarda</th>
+              <th scope="col">¿Sale del dispositivo?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Productos y fichas del inventario</th>
+              <td>
+                Datos que introduces tú o que proceden de Open Food Facts:
+                nombre, marca, categoría, código de barras, fecha de caducidad,
+                cantidad, ubicación de almacenamiento y origen del registro
+                (manual o Open Food Facts).
+              </td>
+              <td>SQLite (<code>expirytracker.db</code>).</td>
+              <td>
+                No, salvo el código de barras cuando consultas Open Food Facts.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Tus fotografías</th>
+              <td>
+                Imágenes que tomas con la cámara o eliges con el selector del
+                sistema para asociarlas a un producto.
+              </td>
+              <td>Archivos internos de la app (<code>files/images/</code>).</td>
+              <td>No. No se suben a Open Food Facts ni a otros servidores.</td>
+            </tr>
+            <tr>
+              <th scope="row">Imagen pública de Open Food Facts</th>
+              <td>
+                La dirección de una imagen pública del producto. La imagen se
+                descarga para mostrarla en la app.
+              </td>
+              <td>
+                La URL se guarda en SQLite. La imagen no se copia a
+                <code>files/images/</code> como fotografía del producto.
+              </td>
+              <td>
+                Sí, se solicita a Open Food Facts al mostrarla. No se envía tu
+                inventario.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Ubicaciones y recordatorios</th>
+              <td>
+                Ubicaciones creadas o personalizadas (etiqueta, icono y orden) y
+                los días de aviso configurados para cada ubicación.
+              </td>
+              <td>SQLite.</td>
+              <td>No.</td>
+            </tr>
+            <tr>
+              <th scope="row">Preferencias y ajustes</th>
+              <td>
+                Notificaciones activadas o desactivadas, días de antelación, hora
+                del aviso, sonidos, estado del onboarding e idioma.
+              </td>
+              <td>AsyncStorage.</td>
+              <td>No.</td>
+            </tr>
+            <tr>
+              <th scope="row">Registro de avisos programados</th>
+              <td>
+                Identificadores internos de recordatorios y el instante para el
+                que se programaron, para evitar avisos duplicados.
+              </td>
+              <td>AsyncStorage.</td>
+              <td>No.</td>
+            </tr>
+            <tr>
+              <th scope="row">Historial de notificaciones</th>
+              <td>
+                Tipo, título, texto, fechas de entrega, lectura y archivo,
+                referencias internas de navegación y vínculos con fichas del
+                inventario.
+              </td>
+              <td>SQLite.</td>
+              <td>
+                No. Las notificaciones se generan y se programan en el propio
+                dispositivo.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Copias internas de migración</th>
+              <td>
+                Copias verificadas de la base de datos creadas antes de algunas
+                actualizaciones, y un registro interno de reparaciones de
+                migración.
+              </td>
+              <td>
+                Archivos internos, junto a la base de datos
+                (<code>expirytracker-backup-*.db</code>).
+              </td>
+              <td>
+                No, salvo que Android las incluya en una copia de seguridad.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Caché de consultas</th>
+              <td>
+                Resultados temporales de búsquedas por código de barras, con un
+                máximo de 100 entradas.
+              </td>
+              <td>Memoria de la aplicación.</td>
+              <td>No. Desaparece al cerrar el proceso de la app.</td>
+            </tr>
+            <tr>
+              <th scope="row">Copias de seguridad de Android</th>
+              <td>
+                Base de datos, fotografías, ajustes y otros datos internos que el
+                sistema decida copiar.
+              </td>
+              <td>
+                Gestionadas por Android y, si está activada, por la cuenta de
+                Google del usuario.
+              </td>
+              <td>
+                Sí, si el sistema las almacena fuera del dispositivo. No las
+                realiza la aplicación.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <p>
-    ExpiryTracker puede utilizar notificaciones locales para avisar al usuario
-    sobre productos próximos a caducar.
-  </p>
+      <p>
+        Los productos y las fichas del inventario se guardan por separado. Por
+        eso, al eliminar una ficha puede conservarse el registro del producto y
+        su fotografía. El alcance exacto de cada borrado se explica en el
+        <a href="#eliminacion">apartado 14</a> y en la
+        <a href="data-deletion.html">página de eliminación de datos</a>.
+      </p>
+    </section>
 
-  <p>
-    Estas notificaciones se programan en el dispositivo y no requieren enviar
-    el inventario del usuario a un servidor propio.
-  </p>
+    <section id="no-recopila" aria-labelledby="no-recopila-title">
+      <h2 id="no-recopila-title">4. Qué no recopila la aplicación</h2>
 
-  <h2>6. Consulta de productos mediante código de barras</h2>
+      <p>
+        ExpiryTracker no solicita ni utiliza para su funcionamiento normal:
+      </p>
 
-  <p>
-    Cuando el usuario utiliza la búsqueda de productos mediante un código de
-    barras, ExpiryTracker puede enviar ese código mediante una conexión HTTPS
-    a Open Food Facts para intentar obtener información pública del producto
-    correspondiente.
-  </p>
+      <ul>
+        <li>
+          Nombre, dirección, correo electrónico, número de teléfono, contraseña
+          ni datos de una cuenta de usuario.
+        </li>
+        <li>
+          Contactos, calendario, mensajes, llamadas, ubicación precisa, datos de
+          salud, datos biométricos ni identificadores publicitarios.
+        </li>
+        <li>
+          Acceso al micrófono ni grabaciones de audio. El permiso de grabación
+          está excluido del manifiesto y la app no graba sonido.
+        </li>
+        <li>
+          Acceso general a la galería o al almacenamiento compartido. La
+          selección de imágenes utiliza el selector del sistema, que no requiere
+          permiso de almacenamiento.
+        </li>
+        <li>
+          Analítica de uso, publicidad, SDK de seguimiento, informes de fallos o
+          telemetría.
+        </li>
+        <li>
+          Notificaciones push remotas, tokens de notificación o registro del
+          dispositivo en servidores ajenos.
+        </li>
+        <li>
+          El inventario completo, las fotografías personales o los ajustes en
+          servidores de ExpiryTracker, que no existen.
+        </li>
+      </ul>
 
-  <p>
-    Esta consulta se realiza para buscar información del producto por su
-    código de barras. ExpiryTracker no envía deliberadamente el inventario
-    completo del usuario a Open Food Facts. El servicio externo puede tratar
-    la información técnica de la solicitud conforme a sus propias prácticas y
-    políticas.
-  </p>
+      <p>
+        Si decides escribirnos por correo o abrir el formulario de comentarios,
+        estarás proporcionando voluntariamente los datos que incluyas en ese
+        mensaje o formulario, fuera del funcionamiento normal de la aplicación.
+        No incluyas información sensible que no quieras compartir.
+      </p>
+    </section>
 
-  <p>
-    El tratamiento realizado directamente por Open Food Facts está sujeto a
-    sus propias condiciones y política de privacidad.
-  </p>
+    <section id="almacenamiento" aria-labelledby="almacenamiento-title">
+      <h2 id="almacenamiento-title">5. Almacenamiento local</h2>
 
-  <h2>7. Servicios externos y contacto</h2>
+      <p>
+        La aplicación utiliza varios almacenes dentro de su espacio privado de
+        Android. Ninguno se envía a servidores de ExpiryTracker.
+      </p>
 
-  <p>
-    ExpiryTracker no requiere que el usuario proporcione nombre, dirección,
-    contraseña o número de teléfono para utilizar sus funciones principales y
-    actualmente no dispone de cuentas de usuario.
-  </p>
+      <h3>SQLite</h3>
+      <p>
+        La base de datos <code>expirytracker.db</code> guarda los productos, las
+        fichas del inventario, las ubicaciones, los recordatorios personalizados
+        por ubicación, el historial de notificaciones y el registro interno de
+        reparaciones de migración. SQLite puede utilizar archivos auxiliares
+        para su funcionamiento habitual.
+      </p>
 
-  <p>
-    La aplicación no integra actualmente servicios propios de publicidad
-    personalizada, analítica de uso o seguimiento. Si el usuario decide abrir
-    un enlace a un servicio externo, como un formulario de comentarios o
-    asistencia, ese servicio se rige por sus propias condiciones y política de
-    privacidad. Antes de enviar información, el usuario debe revisar la
-    información que le muestre dicho servicio.
-  </p>
+      <h3>AsyncStorage</h3>
+      <p>
+        AsyncStorage guarda las preferencias de la aplicación, el idioma, el
+        estado del onboarding y el registro de avisos ya programados. Estos datos
+        permiten mantener la configuración entre sesiones y evitar recordatorios
+        duplicados.
+      </p>
 
-  <h2>8. Compartición de información</h2>
+      <h3>Archivos internos</h3>
+      <p>
+        Las fotografías asociadas a productos se guardan en
+        <code>files/images/</code>. Las imágenes públicas de Open Food Facts no
+        se copian a esa carpeta: se solicitan a Open Food Facts para mostrarlas.
+      </p>
 
-  <p>
-    El inventario almacenado localmente no se transmite como un conjunto a
-    servidores propios de ExpiryTracker.
-  </p>
+      <h3>Copias internas de migración</h3>
+      <p>
+        Algunas actualizaciones crean una copia verificada de la base de datos
+        antes de modificarla, con un nombre
+        <code>expirytracker-backup-*.db</code>. Esas copias pueden contener el
+        inventario y no se eliminan desde la interfaz de la aplicación.
+      </p>
 
-  <p>
-    Cuando el usuario solicita información de un producto mediante un código
-    de barras, dicho código puede enviarse a Open Food Facts para realizar la
-    consulta correspondiente.
-  </p>
+      <h3>Caché en memoria</h3>
+      <p>
+        Las consultas de códigos de barras utilizan una caché temporal en
+        memoria, con un máximo de 100 entradas. Los resultados completos se
+        conservan 24 horas, los incompletos 1 hora y los no encontrados 5
+        minutos. La caché desaparece al cerrar el proceso de la aplicación y no
+        se escribe en disco.
+      </p>
 
-  <h2>9. Seguridad</h2>
+      <p>
+        ExpiryTracker no aplica un cifrado propio adicional a la base de datos ni
+        a las fotografías. Su protección depende del aislamiento de
+        almacenamiento de Android y, si está activado, del cifrado del
+        dispositivo. Véase el <a href="#seguridad">apartado 15</a>.
+      </p>
+    </section>
 
-  <p>
-    La información del inventario permanece en el dispositivo y queda sujeta
-    a las medidas de seguridad proporcionadas por el sistema operativo y el
-    propio dispositivo.
-  </p>
+    <section id="fotografias" aria-labelledby="fotografias-title">
+      <h2 id="fotografias-title">6. Fotografías e imágenes</h2>
 
-  <p>
-    Las consultas de productos a Open Food Facts se realizan mediante HTTPS,
-    que protege la conexión durante la transmisión. Ningún método de
-    almacenamiento o transmisión puede garantizar una seguridad absoluta.
-  </p>
+      <p>
+        La aplicación puede solicitar acceso a la cámara para escanear códigos de
+        barras y para que puedas tomar una fotografía de un producto. También
+        puedes elegir una imagen existente mediante el selector de imágenes del
+        sistema.
+      </p>
 
-  <h2>10. Copias de seguridad de Android</h2>
+      <p>
+        Las imágenes que tomas o eliges se copian al almacenamiento interno de la
+        aplicación, en <code>files/images/</code>, y se utilizan únicamente para
+        mostrar y gestionar el producto dentro de la app. ExpiryTracker no las
+        sube a Open Food Facts ni a ningún otro servidor.
+      </p>
 
-  <p>
-    La configuración de la aplicación permite las funciones de copia de
-    seguridad de Android. En función de la versión de Android, la configuración
-    del dispositivo y la cuenta utilizada para las copias de seguridad, el
-    sistema puede incluir datos de la aplicación en una copia de seguridad y
-    restaurarlos posteriormente.
-  </p>
+      <p>
+        Las imágenes de Open Food Facts son distintas: son imágenes públicas de
+        productos que la app descarga desde los servidores de Open Food Facts
+        para mostrarlas. No son fotografías tuyas y no se guardan como tales en
+        <code>files/images/</code>.
+      </p>
 
-  <p>
-    Estas copias de seguridad y su gestión dependen de Android y de los
-    servicios o ajustes de copia de seguridad configurados en el dispositivo.
-    ExpiryTracker no ofrece un servicio propio de copia de seguridad en la
-    nube ni controla las copias administradas por el sistema operativo.
-  </p>
+      <p>
+        Una fotografía local se elimina cuando eliminas el producto al que
+        pertenece, cuando guardas una imagen nueva y la anterior ya no está
+        referenciada, cuando la app limpia al iniciar imágenes internas que ya no
+        pertenecen a ningún producto, o cuando borras los datos de la aplicación
+        o la desinstalas. La aplicación no tiene un botón para eliminar
+        únicamente la fotografía y conservar el producto. Las fotografías también
+        pueden incluirse en las copias de seguridad de Android.
+      </p>
+    </section>
 
-  <h2>11. Eliminación de datos</h2>
+    <section id="codigo-barras" aria-labelledby="codigo-barras-title">
+      <h2 id="codigo-barras-title">7. Códigos de barras y Open Food Facts</h2>
 
-  <p>
-    El usuario puede eliminar productos desde la aplicación. Al eliminar un
-    producto, se eliminan sus datos locales asociados y la fotografía
-    correspondiente según el funcionamiento de la aplicación.
-  </p>
+      <p>
+        Cuando utilizas la búsqueda de productos por código de barras,
+        ExpiryTracker envía ese código a Open Food Facts mediante una petición
+        HTTPS al endpoint
+        <code>https://world.openfoodfacts.org/api/v2/product</code>. La petición
+        incluye el código de barras en la propia URL y solicita información
+        pública como el nombre, la marca, la categoría y la dirección de la
+        imagen del producto.
+      </p>
 
-  <p>
-    ExpiryTracker no mantiene el inventario en servidores propios, por lo que
-    no existe un inventario remoto propio que deba solicitarse eliminar.
-  </p>
+      <p>
+        La consulta se produce cuando tú utilizas la función de búsqueda o
+        escaneo. ExpiryTracker no añade a esa petición datos del inventario,
+        datos de una cuenta, identificadores del dispositivo ni identificadores
+        de instalación. Como ocurre con cualquier solicitud HTTP, Open Food Facts
+        puede recibir la dirección IP y datos técnicos de la conexión, y los
+        trata conforme a sus propias condiciones y política de privacidad.
+      </p>
 
-  <p>
-    La desinstalación de la aplicación puede eliminar los datos locales de la
-    aplicación conforme al funcionamiento de Android. Sin embargo, la
-    desinstalación o la eliminación de un producto no garantiza que se eliminen
-    inmediatamente copias de seguridad que ya se hubieran creado. La
-    conservación y eliminación de esas copias depende del sistema y de la
-    configuración del usuario.
-  </p>
+      <p>
+        Si el producto existe y decides utilizarlo, la aplicación puede guardar
+        localmente en SQLite el nombre, la marca, la categoría y la URL de la
+        imagen obtenidos de Open Food Facts, junto con el código de barras. Si no
+        existe información externa o la consulta falla, puedes seguir
+        introduciendo los datos manualmente.
+      </p>
 
-  <p>
-    Encontrarás más información en nuestra
-    <a href="data-deletion.html">página sobre eliminación de datos</a>.
-  </p>
+      <p>
+        Open Food Facts también aloja las imágenes públicas de los productos. Si
+        el producto consultado tiene una imagen asociada, la aplicación puede
+        descargarla desde los servidores de Open Food Facts para mostrarla en
+        pantalla. Esa descarga se limita a la dirección pública de la imagen y no
+        transmite el inventario ni tus fotografías personales.
+      </p>
 
-  <h2>12. Cambios en esta política</h2>
+      <p>
+        El tratamiento de esas solicitudes corresponde a Open Food Facts y está
+        sujeto a sus propias condiciones y política de privacidad. ExpiryTracker
+        no controla la disponibilidad, exactitud o conservación de la
+        información de Open Food Facts y no puede eliminar ni modificar datos
+        tratados directamente por ese servicio. Para cualquier solicitud
+        relacionada con Open Food Facts, debes dirigirte a Open Food Facts.
+      </p>
+    </section>
 
-  <p>
-    Podemos actualizar esta política de privacidad cuando sea necesario para
-    reflejar cambios en ExpiryTracker, sus funciones o los requisitos legales.
-    La fecha de actualización indicada al principio de esta página se
-    modificará cuando se publique una nueva versión de la política.
-  </p>
+    <section id="google-forms" aria-labelledby="google-forms-title">
+      <h2 id="google-forms-title">8. Google Forms y comentarios</h2>
 
-  <h2>13. Contacto</h2>
+      <p>
+        La aplicación incluye una opción para enviar comentarios que abre un
+        formulario externo alojado por Google Forms. El formulario se abre fuera
+        de ExpiryTracker, en el navegador, y la aplicación no guarda ni recibe
+        ninguna de las respuestas.
+      </p>
 
-  <p>
-    Si tienes preguntas sobre esta política de privacidad, el tratamiento de
-    información o la eliminación de datos en ExpiryTracker, puedes contactar
-    con nosotros en:
-  </p>
+      <p>
+        El tratamiento de ese formulario lo realiza Google conforme a sus propias
+        condiciones y política de privacidad. Las respuestas quedan custodiadas
+        fuera de ExpiryTracker y pueden ser consultadas por quien administra el
+        formulario. Los campos que solicita el formulario, la posible exigencia
+        de iniciar sesión y las opciones de privacidad aplicables dependen de
+        Google y del propio formulario; revisa la información que se muestra
+        antes de enviarlo.
+      </p>
 
-  <p>
-    <a href="mailto:expirytracker.app@gmail.com">
-      expirytracker.app@gmail.com
-    </a>
-  </p>
+      <p>
+        No incluyas en el formulario fotografías de productos, información del
+        inventario ni otros datos personales que no quieras compartir. La
+        aplicación no puede eliminar directamente las respuestas enviadas a
+        través de Google Forms.
+      </p>
+    </section>
+
+    <section id="notificaciones" aria-labelledby="notificaciones-title">
+      <h2 id="notificaciones-title">9. Notificaciones y recordatorios</h2>
+
+      <p>
+        ExpiryTracker utiliza notificaciones locales para avisarte de productos
+        próximos a caducar. No utiliza notificaciones push remotas, Firebase
+        Cloud Messaging ni ningún servicio que registre el dispositivo para
+        recibir avisos desde un servidor.
+      </p>
+
+      <p>
+        Para programar los avisos, la aplicación utiliza las fechas de caducidad
+        y cantidades de las fichas, los días de antelación configurados, la hora
+        del aviso, los recordatorios personalizados por ubicación y el permiso de
+        notificaciones del sistema. El contenido de los avisos y su estado se
+        guarda en el historial local de notificaciones; el registro de avisos ya
+        programados se guarda en AsyncStorage.
+      </p>
+
+      <p>
+        Las notificaciones activas no se eliminan por antigüedad: permanecen
+        hasta que las archives o hasta que borres los datos de la aplicación. Al
+        archivar una notificación, se conserva durante 15 días y después se
+        elimina automáticamente. También puedes eliminarla antes manualmente o
+        vaciar las archivadas.
+      </p>
+
+      <p>
+        Puedes desactivar las notificaciones desde Ajustes. Al hacerlo, la app
+        cancela los avisos pendientes programados en el dispositivo, aunque
+        conserva la configuración para cuando vuelvas a activarlas. Si el sistema
+        no permite cancelar algún aviso, la app lo reintenta en la siguiente
+        sincronización. Si deniegas el permiso de notificaciones, la app sigue
+        funcionando, pero no podrá mostrarte avisos.
+      </p>
+
+      <p>
+        La entrega de notificaciones depende de Android, del fabricante del
+        dispositivo, del estado de la batería y de la configuración del usuario.
+        ExpiryTracker no puede garantizar que un aviso se muestre siempre ni en
+        el momento exacto.
+      </p>
+
+      <p>
+        Eliminar productos o fichas del inventario no borra el historial de
+        notificaciones. Las notificaciones se gestionan en su propia pantalla.
+      </p>
+    </section>
+
+    <section id="permisos" aria-labelledby="permisos-title">
+      <h2 id="permisos-title">10. Permisos del dispositivo</h2>
+
+      <p>
+        La aplicación solicita únicamente los permisos necesarios para sus
+        funciones. Los permisos que requieren consentimiento se solicitan en
+        tiempo de ejecución y puedes denegarlos o revocarlos en los ajustes de
+        Android.
+      </p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de permisos de la aplicación">
+        <table>
+          <caption>
+            Permisos relevantes y efecto de denegarlos.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Permiso</th>
+              <th scope="col">Para qué se utiliza</th>
+              <th scope="col">Si lo deniegas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cámara</th>
+              <td>
+                Escanear códigos de barras y tomar fotografías de productos
+                cuando tú lo eliges.
+              </td>
+              <td>
+                Puedes seguir usando el inventario y elegir imágenes con el
+                selector del sistema, pero no escanear ni tomar fotos.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Notificaciones (Android 13 o posterior)</th>
+              <td>
+                Mostrar recordatorios locales de productos próximos a caducar.
+              </td>
+              <td>
+                La app sigue funcionando, pero no muestra avisos.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Internet</th>
+              <td>
+                Consultar códigos de barras y descargar imágenes públicas de
+                Open Food Facts; abrir enlaces externos en el navegador.
+              </td>
+              <td>
+                La búsqueda externa y las imágenes de Open Food Facts no
+                funcionan. El resto del inventario local sigue disponible.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Vibración y ajustes de audio</th>
+              <td>
+                Proporcionar respuesta táctil y reproducir sonidos cortos de la
+                interfaz.
+              </td>
+              <td>
+                La app funciona sin esos efectos de sonido o vibración.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        La aplicación no solicita permiso de ubicación, contactos, micrófono ni
+        grabación de audio, acceso general al almacenamiento compartido ni
+        permiso para mostrar ventanas superpuestas. La selección de imágenes
+        utiliza el selector del sistema y no requiere permiso de almacenamiento.
+      </p>
+    </section>
+
+    <section id="transmision" aria-labelledby="transmision-title">
+      <h2 id="transmision-title">11. Qué sale del dispositivo</h2>
+
+      <p>
+        ExpiryTracker no envía el inventario a servidores propios. Las salidas
+        que pueden producirse son las siguientes:
+      </p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de comunicaciones externas">
+        <table>
+          <caption>
+            Comunicaciones externas y datos implicados.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Destino</th>
+              <th scope="col">Qué se envía o solicita</th>
+              <th scope="col">Cuándo</th>
+              <th scope="col">Quién controla el tratamiento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Open Food Facts</th>
+              <td>
+                El código de barras en la URL de la consulta y datos técnicos
+                inherentes a la conexión, como la dirección IP.
+              </td>
+              <td>Cuando buscas o escaneas un producto.</td>
+              <td>Open Food Facts, conforme a su política.</td>
+            </tr>
+            <tr>
+              <th scope="row">Open Food Facts (imágenes)</th>
+              <td>
+                La solicitud de la dirección pública de la imagen del producto.
+              </td>
+              <td>Cuando la app muestra un producto con imagen externa.</td>
+              <td>Open Food Facts, conforme a su política.</td>
+            </tr>
+            <tr>
+              <th scope="row">Google Forms</th>
+              <td>
+                Los datos que decidas escribir en el formulario de comentarios.
+              </td>
+              <td>Cuando abres y envías el formulario.</td>
+              <td>Google y quien administra el formulario.</td>
+            </tr>
+            <tr>
+              <th scope="row">Copias de seguridad de Android</th>
+              <td>
+                Base de datos, fotografías, ajustes y otros datos internos que el
+                sistema decida copiar.
+              </td>
+              <td>Según la configuración de Android y de la cuenta.</td>
+              <td>Android y, si procede, la cuenta de Google del usuario.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        La aplicación no transmite deliberadamente el inventario completo, tus
+        fotografías personales, una cuenta de usuario, un identificador del
+        dispositivo o un identificador de instalación a Open Food Facts ni a
+        Google Forms. Tampoco incorpora analítica, publicidad, seguimiento ni
+        informes de fallos.
+      </p>
+
+      <p>
+        La instalación y actualización de la app a través de Google Play, así
+        como el funcionamiento del propio sistema Android, se rigen por las
+        políticas de Google y del fabricante del dispositivo.
+      </p>
+    </section>
+
+    <section id="copias" aria-labelledby="copias-title">
+      <h2 id="copias-title">12. Copias de seguridad de Android</h2>
+
+      <p>
+        ExpiryTracker no desactiva las copias de seguridad del sistema operativo
+        y su manifiesto no declara reglas de exclusión. Si tienes activada la
+        copia de seguridad de Android, el sistema puede incluir en ella:
+      </p>
+
+      <ul>
+        <li>
+          la base de datos SQLite con el inventario, las ubicaciones, los
+          recordatorios y el historial de notificaciones, junto con sus archivos
+          auxiliares;
+        </li>
+        <li>las fotografías guardadas en <code>files/images/</code>;</li>
+        <li>
+          los ajustes, el idioma y el registro de avisos programados guardados en
+          AsyncStorage;
+        </li>
+        <li>las posibles copias internas de migración.</li>
+      </ul>
+
+      <p>
+        Esa copia la realiza y la almacena el sistema operativo, no
+        ExpiryTracker, y puede quedar asociada a la cuenta de Google del usuario.
+        La aplicación no puede borrarla ni restaurarla de forma selectiva. El
+        usuario puede revisar, gestionar o desactivar las copias desde los
+        ajustes de su dispositivo o de su cuenta de Google.
+      </p>
+
+      <p>
+        Las copias de seguridad pueden tardar en rotarse o eliminarse según la
+        configuración y el comportamiento de Android. Por eso no es posible
+        prometer que una copia desaparezca inmediatamente después de eliminar los
+        datos de la aplicación. Si el sistema restaura una copia al reinstalar o
+        al cambiar de dispositivo, los datos pueden volver a aparecer.
+      </p>
+    </section>
+
+    <section id="retencion" aria-labelledby="retencion-title">
+      <h2 id="retencion-title">13. Retención de datos</h2>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de retención de datos">
+        <table>
+          <caption>
+            Plazos y criterios de conservación de los datos locales.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Dato</th>
+              <th scope="col">Se conserva…</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Inventario, fotografías, ubicaciones, recordatorios y ajustes</th>
+              <td>
+                Hasta que los elimines, borres los datos de la aplicación o la
+                desinstales, sin perjuicio de las copias de seguridad de Android.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Notificaciones activas</th>
+              <td>
+                No se eliminan por antigüedad. Permanecen hasta que las archives
+                o hasta que borres los datos de la aplicación.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Notificaciones archivadas</th>
+              <td>
+                15 días desde que se archivan y después se eliminan
+                automáticamente. También puedes borrarlas antes manualmente.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Copias internas de migración</th>
+              <td>
+                Hasta que borres los datos de la aplicación o la desinstales. La
+                app no las elimina por separado.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Caché de consultas</th>
+              <td>
+                En memoria hasta que se cierra el proceso de la aplicación.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Copias de seguridad de Android</th>
+              <td>
+                Según la configuración y los plazos de Android y de la cuenta de
+                Google. La app no controla su rotación ni su eliminación.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Open Food Facts y Google Forms</th>
+              <td>
+                Según sus propias políticas. La app no controla sus periodos de
+                conservación.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Los mensajes que envíes por correo electrónico o mediante el formulario
+        de comentarios quedan fuera del almacenamiento de la aplicación y se
+        gestionan por el proveedor correspondiente.
+      </p>
+    </section>
+
+    <section id="eliminacion" aria-labelledby="eliminacion-title">
+      <h2 id="eliminacion-title">14. Eliminación de datos</h2>
+
+      <div class="caution">
+        <p>
+          <strong>No existe una opción de borrado total dentro de la
+          aplicación.</strong> ExpiryTracker no ofrece un botón para borrar de una
+          sola vez el inventario, el catálogo de productos, las fotografías, las
+          notificaciones y los ajustes. Para vaciar todo el almacenamiento local
+          hay que usar la opción «Borrar datos» de Android o desinstalar la app.
+        </p>
+      </div>
+
+      <h3>Productos y fichas del inventario</h3>
+      <p>
+        Desde la pantalla de edición puedes usar <strong>Eliminar producto</strong>.
+        Esa acción elimina la ficha abierta con todas sus unidades y, si era la
+        última ficha de ese producto, también el registro del producto y su
+        fotografía local, siempre que ningún otro producto siga usando esa
+        imagen.
+      </p>
+
+      <p>
+        En Inventario también puedes eliminar una ficha concreta con el icono de
+        papelera. En ese caso se eliminan todas sus unidades, pero se conservan
+        el producto y su fotografía para poder reutilizarlos. La eliminación
+        múltiple, incluida la opción «Seleccionar todos», borra solo las fichas
+        visibles y seleccionadas; no borra el catálogo de productos, las
+        fotografías, las notificaciones ni los ajustes.
+      </p>
+
+      <p>
+        Si reduces la cantidad de una ficha hasta cero, la app muestra el aviso
+        «¿Eliminar producto?». Esa confirmación usa el mismo borrado que
+        <strong>Eliminar producto</strong>: elimina la ficha y, si era la última
+        de ese producto, también el producto y su fotografía.
+      </p>
+
+      <h3>Fotografías</h3>
+      <p>
+        No hay un botón para eliminar únicamente la fotografía de un producto y
+        conservar el producto. La fotografía local se elimina al eliminar el
+        producto, al guardar una imagen nueva que deja la anterior sin
+        referencias, cuando la app limpia al iniciar imágenes internas que ya no
+        pertenecen a ningún producto, o al borrar los datos de la aplicación o
+        desinstalarla.
+      </p>
+
+      <h3>Notificaciones</h3>
+      <p>
+        Las notificaciones activas no se pueden borrar directamente: primero hay
+        que archivarlas. En la pestaña «Archivadas» puedes eliminar una
+        notificación concreta o pulsar «Vaciar archivadas». El borrado es
+        definitivo y solo afecta a las notificaciones archivadas. Las
+        notificaciones archivadas se eliminan automáticamente a los 15 días.
+      </p>
+
+      <h3>Ubicaciones y recordatorios</h3>
+      <p>
+        Las ubicaciones se gestionan en <strong>Ajustes → Ubicaciones</strong>.
+        Una ubicación solo se puede eliminar si no tiene ninguna ficha asignada;
+        si está en uso, la app te pedirá que cambies primero esas fichas a otra
+        ubicación. Al eliminar una ubicación se elimina también su recordatorio
+        personalizado.
+      </p>
+
+      <h3>Ajustes e idioma</h3>
+      <p>
+        Puedes cambiar el idioma, el horario, los días de antelación, los sonidos
+        y el estado de las notificaciones desde Ajustes. La aplicación no incluye
+        un botón para restablecer todos los ajustes a sus valores iniciales. Para
+        eliminarlos por completo hay que borrar los datos de la aplicación desde
+        Android o desinstalarla.
+      </p>
+
+      <h3>Borrar todo el almacenamiento local</h3>
+      <p>
+        Para vaciar todo el almacenamiento local de una vez, abre los ajustes de
+        Android, entra en <strong>Aplicaciones → ExpiryTracker →
+        Almacenamiento</strong> y pulsa <strong>Borrar datos</strong> (o «Borrar
+        almacenamiento», según la versión de Android). También puedes desinstalar
+        la aplicación. Estas acciones eliminan normalmente la base de datos, las
+        fotografías, los ajustes, el historial de notificaciones y las copias
+        internas, pero el resultado exacto depende de Android y del fabricante.
+      </p>
+
+      <h3>Copias de seguridad y servicios externos</h3>
+      <p>
+        Borrar los datos de la app o desinstalarla <strong>no borra
+        automáticamente las copias de seguridad que Android hubiera realizado
+        anteriormente</strong>. Esas copias se gestionan desde los ajustes de
+        copia de seguridad de Android o de la cuenta de Google, y pueden restaurar
+        información que ya habías borrado. Tampoco podemos eliminar directamente
+        los datos tratados por Open Food Facts o por Google Forms; para esas
+        solicitudes debes dirigirte a esos servicios.
+      </p>
+
+      <p>
+        Encontrarás instrucciones más detalladas, incluidos los casos en los que
+        pueden permanecer productos o imágenes huérfanas, en la
+        <a href="data-deletion.html">página de eliminación de datos de
+        ExpiryTracker</a>.
+      </p>
+    </section>
+
+    <section id="seguridad" aria-labelledby="seguridad-title">
+      <h2 id="seguridad-title">15. Seguridad</h2>
+
+      <p>
+        La información del inventario se guarda en el almacenamiento interno
+        privado de la aplicación, que Android aísla del resto de aplicaciones
+        mediante su modelo de seguridad. Las consultas a Open Food Facts se
+        realizan mediante HTTPS, que protege la conexión durante la transmisión.
+      </p>
+
+      <p>
+        ExpiryTracker no aplica un cifrado propio adicional a la base de datos ni
+        a las fotografías. Su protección depende del aislamiento del
+        almacenamiento de Android y, si está activado, del cifrado del
+        dispositivo. Las copias de seguridad de Android se rigen por la
+        configuración del sistema, del dispositivo y de la cuenta del usuario.
+      </p>
+
+      <p>
+        Ningún método de almacenamiento o transmisión puede garantizar una
+        seguridad absoluta. La aplicación no promete que el inventario no pueda
+        verse comprometido en caso de acceso físico al dispositivo, de una
+        vulnerabilidad del sistema operativo o de una configuración insegura.
+        Tampoco afirma disponer de certificaciones de seguridad que no se hayan
+        verificado.
+      </p>
+    </section>
+
+    <section id="derechos" aria-labelledby="derechos-title">
+      <h2 id="derechos-title">16. Derechos y control del usuario</h2>
+
+      <p>
+        Como ExpiryTracker no tiene cuentas de usuario ni servidores propios, la
+        mayor parte del control se ejerce directamente en el dispositivo:
+      </p>
+
+      <ul>
+        <li>
+          Puedes consultar y modificar los productos y las fichas desde la
+          aplicación.
+        </li>
+        <li>
+          Puedes eliminar fichas, productos, fotografías, notificaciones
+          archivadas y ubicaciones sin fichas según lo descrito en el
+          <a href="#eliminacion">apartado 14</a>.
+        </li>
+        <li>
+          Puedes desactivar las notificaciones y cambiar el idioma, el horario,
+          los días de antelación y los sonidos desde Ajustes.
+        </li>
+        <li>
+          Puedes borrar todo el almacenamiento local con la opción «Borrar
+          datos» de Android o desinstalando la aplicación.
+        </li>
+        <li>
+          Puedes revisar, gestionar o desactivar las copias de seguridad desde
+          los ajustes de Android o de tu cuenta de Google.
+        </li>
+      </ul>
+
+      <p>
+        Si la normativa aplicable te reconoce derechos de acceso, rectificación,
+        supresión, limitación, oposición o portabilidad, puedes contactar con
+        nosotros en el correo indicado. No podemos localizar datos tuyos en
+        servidores propios porque no existen; si tu solicitud se refiere a Open
+        Food Facts, Google Forms o una copia de seguridad de Android, deberás
+        dirigirte al servicio correspondiente.
+      </p>
+
+      <p>
+        No vendemos datos ni compartimos el inventario con terceros desde la
+        aplicación.
+        Tampoco utilizamos el inventario para publicidad personalizada,
+        analítica de uso o elaboración de perfiles.
+      </p>
+    </section>
+
+    <section id="cambios" aria-labelledby="cambios-title">
+      <h2 id="cambios-title">17. Cambios en esta política</h2>
+
+      <p>
+        Podemos actualizar esta política cuando sea necesario para reflejar
+        cambios en ExpiryTracker, en sus funciones o en los requisitos
+        aplicables. La fecha de actualización indicada al principio de la página
+        se modificará cuando se publique una nueva versión de la política.
+      </p>
+
+      <p>
+        Esta política describe el funcionamiento de la aplicación en la fecha
+        indicada y no se ata a un número de versión concreto. Si un cambio
+        afecta de forma relevante al tratamiento de datos, se reflejará en la
+        política publicada antes de que la funcionalidad correspondiente esté
+        disponible.
+      </p>
+    </section>
+
+    <section id="contacto" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">18. Contacto</h2>
+
+      <p>
+        Si tienes preguntas sobre esta política de privacidad, sobre el
+        tratamiento de información o sobre la eliminación de datos en
+        ExpiryTracker, puedes escribir a:
+      </p>
+
+      <p>
+        <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
+      </p>
+
+      <p>
+        Para poder ayudarte, indica la versión de la aplicación y el tipo de
+        consulta. No adjuntes fotografías de productos ni información del
+        inventario que no quieras compartir.
+      </p>
+
+      <p>
+        Consulta también la
+        <a href="data-deletion.html">página de eliminación de datos</a> para ver
+        el detalle de cada borrado y de lo que puede permanecer en el
+        dispositivo o en las copias de seguridad de Android.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        ExpiryTracker ·
+        <a href="data-deletion.html">Eliminación de datos</a> ·
+        <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
+      </p>
+    </footer>
+  </main>
 </body>
 </html>

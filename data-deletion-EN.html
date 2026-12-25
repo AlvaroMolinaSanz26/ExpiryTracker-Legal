@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Información sobre el almacenamiento y la eliminación de datos de ExpiryTracker.">
+  <meta name="description" content="Information about ExpiryTracker data storage and deletion.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <title>Eliminación de datos - ExpiryTracker</title>
+  <title>Data Deletion - ExpiryTracker</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -302,187 +302,157 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido">Skip to content</a>
 
   <main id="contenido">
     <header>
-      <h1>Eliminación de datos de ExpiryTracker</h1>
+      <h1>ExpiryTracker Data Deletion</h1>
       <p class="meta">
-        <strong>Última actualización:</strong>
-        <time datetime="2026-12-02">2 de diciembre de 2026</time><br>
-        <strong>Versión de la aplicación:</strong> 1.0.9
+        <strong>Last updated:</strong>
+        <time datetime="2026-12-02">December 2, 2026</time><br>
+        <strong>App version:</strong> 1.0.9
       </p>
       <p class="lead">
-        ExpiryTracker guarda el inventario, las fotografías y los ajustes en el
-        almacenamiento interno de tu dispositivo. No hay cuentas de usuario ni
-        servidores propios de ExpiryTracker, y el inventario no se sincroniza con
-        la nube. Por eso, la mayor parte de la eliminación se hace en el propio
-        teléfono.
+        ExpiryTracker stores your inventory, photos, and settings in your device’s internal storage. There are no user accounts or ExpiryTracker-owned servers, and your inventory is not synchronized with the cloud. Therefore, most data deletion takes place directly on your phone.
       </p>
     </header>
 
     <div class="notice">
       <p>
-        <strong>En resumen:</strong> la aplicación permite eliminar productos,
-        fichas del inventario, fotografías asociadas, notificaciones archivadas y
-        ubicaciones sin fichas. Los ajustes pueden cambiarse, pero no eliminarse
-        por separado. No existe un botón único para borrar de una vez todo el
-        almacenamiento local. Para eso hay que usar la opción «Borrar datos» de
-        Android o desinstalar la aplicación. Ninguna de estas acciones borra
-        automáticamente las copias de seguridad que Android hubiera realizado.
+        <strong>In summary:</strong> The app lets you delete products, inventory entries, associated photos, archived notifications, and locations with no entries. Settings can be changed, but cannot be deleted separately. There is no single button to erase all local storage at once. To do so, use Android’s “Clear data” option or uninstall the app. Neither action automatically deletes backups previously made by Android.
       </p>
     </div>
 
     <nav class="toc" aria-labelledby="toc-title">
-      <h2 id="toc-title">En esta página</h2>
+      <h2 id="toc-title">On this page</h2>
       <ul>
-        <li><a href="#almacenamiento">Cómo se almacenan los datos</a></li>
-        <li><a href="#datos">Qué datos puede guardar la app</a></li>
-        <li><a href="#eliminar">Cómo eliminar datos desde la app</a></li>
-        <li><a href="#todo">Cómo eliminar todo el inventario</a></li>
-        <li><a href="#permanece">Qué puede permanecer</a></li>
-        <li><a href="#desinstalar">Desinstalar o borrar datos</a></li>
-        <li><a href="#copias">Copias de seguridad de Android</a></li>
-        <li><a href="#externos">Servicios externos</a></li>
-        <li><a href="#retencion">Retención de datos</a></li>
-        <li><a href="#no-almacena">Qué no almacena ExpiryTracker</a></li>
-        <li><a href="#contacto">Asistencia y contacto</a></li>
-        <li><a href="#privacidad">Política de privacidad</a></li>
+        <li><a href="#almacenamiento">How data is stored</a></li>
+        <li><a href="#datos">What data the app may store</a></li>
+        <li><a href="#eliminar">How to delete data in the app</a></li>
+        <li><a href="#todo">How to delete all inventory</a></li>
+        <li><a href="#permanece">What may remain</a></li>
+        <li><a href="#desinstalar">Uninstalling or clearing data</a></li>
+        <li><a href="#copias">Android backups</a></li>
+        <li><a href="#externos">External services</a></li>
+        <li><a href="#retencion">Data retention</a></li>
+        <li><a href="#no-almacena">What ExpiryTracker does not store</a></li>
+        <li><a href="#contacto">Support and contact</a></li>
+        <li><a href="#privacidad">Privacy Policy</a></li>
       </ul>
     </nav>
 
     <section id="almacenamiento" aria-labelledby="almacenamiento-title">
-      <h2 id="almacenamiento-title">Cómo se almacenan los datos</h2>
+      <h2 id="almacenamiento-title">How data is stored</h2>
 
       <p>
-        ExpiryTracker funciona sin crear una cuenta y sin iniciar sesión. La
-        información se guarda localmente en el dispositivo y no se envía a
-        servidores de ExpiryTracker. La aplicación utiliza estos almacenes:
+        ExpiryTracker works without creating an account or signing in. Information is stored locally on the device and is not sent to ExpiryTracker servers. The app uses the following storage locations:
       </p>
 
       <ul>
         <li>
-          <strong>SQLite</strong> (<code>expirytracker.db</code>): productos,
-          fichas del inventario, ubicaciones, recordatorios personalizados por
-          ubicación, historial de notificaciones y un registro interno de
-          reparaciones de migración.
+          <strong>SQLite</strong> (<code>expirytracker.db</code>): products, inventory entries, locations, location-specific reminders, notification history, and an internal migration-repair log.
         </li>
         <li>
-          <strong>AsyncStorage</strong>: preferencias de la aplicación, idioma,
-          estado del onboarding y registro local de avisos programados.
+          <strong>AsyncStorage</strong>: app preferences, language, onboarding status, and a local log of scheduled notifications.
         </li>
         <li>
-          <strong>Archivos internos</strong> (<code>files/images/</code>):
-          fotografías tomadas o elegidas por el usuario.
+          <strong>Internal files</strong> (<code>files/images/</code>):
+          photos taken or selected by the user.
         </li>
       </ul>
 
       <p>
-        También puede existir una caché temporal en memoria para las consultas de
-        códigos de barras y copias internas de la base de datos creadas durante
-        algunas actualizaciones. Ninguno de estos elementos se envía a un
-        servidor de ExpiryTracker.
+        A temporary in-memory cache for barcode lookups and internal database copies created during some updates may also exist. None of these items is sent to an ExpiryTracker server.
       </p>
     </section>
 
     <section id="datos" aria-labelledby="datos-title">
-      <h2 id="datos-title">Qué datos puede guardar la aplicación</h2>
+      <h2 id="datos-title">What data the app may store</h2>
 
       <div class="table-wrap">
         <table>
           <caption>
-            Resumen de los datos que puede guardar la aplicación. La última
-            columna indica transmisiones desde la app, no copias gestionadas por
-            Android.
+            Summary of the data the app may store. The last column indicates transmissions from the app, not backups managed by Android.
           </caption>
           <thead>
             <tr>
-              <th scope="col">Dato</th>
-              <th scope="col">Dónde se guarda</th>
-              <th scope="col">¿Sale del dispositivo?</th>
+              <th scope="col">Data</th>
+              <th scope="col">Where it is stored</th>
+              <th scope="col">Does it leave the device?</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Inventario</th>
+              <th scope="row">Inventory</th>
               <td>
-                Nombre, marca, categoría, código de barras, fecha de caducidad,
-                cantidad y ubicación. En SQLite.
+                Name, brand, category, barcode, expiration date, quantity, and location. Stored in SQLite.
               </td>
               <td>No.</td>
             </tr>
             <tr>
-              <th scope="row">Tus fotografías</th>
+              <th scope="row">Your photos</th>
               <td>
-                Imágenes tomadas o elegidas para un producto, en los archivos
-                internos de la app.
+                Images taken or selected for a product, stored in the app’s internal files.
               </td>
               <td>
-                No. No se suben a Open Food Facts ni a otros servidores.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Imagen pública de Open Food Facts</th>
-              <td>
-                La URL se guarda en SQLite. La imagen se descarga para mostrarla.
-              </td>
-              <td>
-                Sí, se solicita a Open Food Facts al mostrarla. No se envía tu
-                inventario.
+                No. They are not uploaded to Open Food Facts or any other servers.
               </td>
             </tr>
             <tr>
-              <th scope="row">Ubicaciones y recordatorios</th>
+              <th scope="row">Public Open Food Facts image</th>
               <td>
-                Ubicaciones creadas o personalizadas y días de aviso por
-                ubicación, en SQLite.
+                The URL is stored in SQLite. The image is downloaded for display.
+              </td>
+              <td>
+                Yes. It is requested from Open Food Facts when displayed. Your inventory is not sent.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Locations and reminders</th>
+              <td>
+                Created or customized locations and reminder lead times per location, stored in SQLite.
               </td>
               <td>No.</td>
             </tr>
             <tr>
-              <th scope="row">Preferencias</th>
+              <th scope="row">Preferences</th>
               <td>
-                Notificaciones, días de antelación, hora, sonidos, idioma,
-                onboarding y registro de avisos programados, en AsyncStorage.
+                Notifications, advance-notice days, time, sounds, language, onboarding, and scheduled-notification log, stored in AsyncStorage.
               </td>
               <td>No.</td>
             </tr>
             <tr>
-              <th scope="row">Historial de notificaciones</th>
+              <th scope="row">Notification history</th>
               <td>
-                Avisos recibidos, estado de lectura y archivo, en SQLite.
+                Received notifications and their read and archived status, stored in SQLite.
               </td>
               <td>
-                No. Las notificaciones se generan en el propio dispositivo.
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Copias internas de migración</th>
-              <td>
-                Copias de la base de datos creadas antes de algunas
-                actualizaciones, en archivos internos.
-              </td>
-              <td>
-                No, salvo que Android las incluya en una copia de seguridad.
+                No. Notifications are generated on the device itself.
               </td>
             </tr>
             <tr>
-              <th scope="row">Caché de consultas</th>
+              <th scope="row">Internal migration copies</th>
               <td>
-                Resultados temporales de búsquedas por código de barras, en
-                memoria.
+                Database copies created before certain updates, stored in internal files.
               </td>
-              <td>No. Desaparece al cerrar el proceso de la app.</td>
+              <td>
+                No, unless Android includes them in a backup.
+              </td>
             </tr>
             <tr>
-              <th scope="row">Copias de seguridad de Android</th>
+              <th scope="row">Lookup cache</th>
               <td>
-                Base de datos, fotografías, ajustes y otros datos internos que el
-                sistema decida copiar.
+                Temporary results from barcode searches, stored in memory.
+              </td>
+              <td>No. It disappears when the app process closes.</td>
+            </tr>
+            <tr>
+              <th scope="row">Android backups</th>
+              <td>
+                Database, photos, settings, and other internal data that the system decides to back up.
               </td>
               <td>
-                Gestionadas por Android y, si está activada, por la cuenta de
-                Google del usuario.
+                Managed by Android and, if enabled, by the user’s Google account.
               </td>
             </tr>
           </tbody>
@@ -491,448 +461,302 @@
     </section>
 
     <section id="eliminar" aria-labelledby="eliminar-title">
-      <h2 id="eliminar-title">Cómo eliminar datos desde la aplicación</h2>
+      <h2 id="eliminar-title">How to delete data from the app</h2>
 
       <p>
-        Las eliminaciones que se describen a continuación son definitivas: la
-        aplicación no tiene papelera de reciclaje ni una opción para deshacer.
-        Antes de borrar, la app muestra una confirmación.
+        The deletions described below are permanent: the app has no recycle bin or undo option. The app displays a confirmation before deleting.
       </p>
 
-      <h3>Eliminar un producto y su ficha</h3>
+      <h3>Delete a product and its entry</h3>
 
       <ol>
         <li>
-          Abre la pantalla <strong>Inventario</strong> y despliega las acciones
-          de la ficha del producto.
+          Open the <strong>Inventory</strong> screen and expand the actions for the product entry.
         </li>
-        <li>Pulsa <strong>Editar producto</strong>.</li>
-        <li>Pulsa <strong>Eliminar producto</strong> y confirma con <strong>Eliminar</strong>.</li>
+        <li>Tap <strong>Edit product</strong>.</li>
+        <li>Tap <strong>Delete product</strong> and confirm by tapping <strong>Delete</strong>.</li>
       </ol>
 
       <p>
-        Se elimina la ficha que estabas editando con todas sus unidades. Si era
-        la última ficha de ese producto, también se elimina el registro del
-        producto y su fotografía local, siempre que ningún otro producto siga
-        usando esa imagen. Si el producto tiene más fichas (por ejemplo, otra
-        fecha de caducidad u otra ubicación), solo se elimina la ficha abierta;
-        el producto y su fotografía se conservan.
+        The entry you were editing and all its units are deleted. If it was the last entry for that product, the product record and its local photo are also deleted, provided no other product is still using that image. If the product has other entries (for example, with another expiration date or location), only the open entry is deleted; the product and its photo are retained.
       </p>
 
-      <h3>Eliminar solo una ficha del inventario</h3>
+      <h3>Delete only one inventory entry</h3>
 
       <p>
-        En <strong>Inventario</strong>, pulsa el icono de papelera de la ficha y
-        confirma con <strong>Eliminar</strong> en el aviso «¿Eliminar del
-        inventario?». Se elimina esa ficha y todas sus unidades, pero se
-        conservan el producto y su fotografía. La app puede reutilizarlos si
-        vuelves a añadir el mismo producto, por ejemplo al escanear de nuevo su
-        código de barras.
+        En <strong>Inventory</strong>, tap the entry’s trash icon and confirm by tapping <strong>Delete</strong> in the “Remove from inventory?” prompt. That entry and all its units are deleted, but the product and its photo are retained. The app may reuse them if you add the same product again, for example by scanning its barcode again.
       </p>
 
-      <h3>Eliminar varias fichas a la vez</h3>
+      <h3>Delete multiple entries at once</h3>
 
       <p>
-        En <strong>Inventario</strong>, pulsa <strong>Seleccionar</strong> y
-        marca las fichas que quieras eliminar. <strong>Seleccionar todos</strong>
-        marca únicamente las fichas visibles con la búsqueda y el filtro
-        actuales; no selecciona las que están ocultas. Después pulsa
-        <strong>Eliminar</strong> en la barra inferior y confirma.
+        En <strong>Inventory</strong>, tap <strong>Select</strong> and select the entries you want to delete. <strong>Select todos</strong>
+        selects only the entries visible with the current search and filter; hidden entries are not selected. Then tap
+        <strong>Delete</strong> in the bottom bar and confirm.
       </p>
 
       <p>
-        La eliminación múltiple borra solo las fichas seleccionadas y sus
-        unidades. No borra el catálogo de productos, las fotografías, las
-        notificaciones ni los ajustes.
+        Bulk deletion removes only the selected entries and their units. It does not delete the product catalog, photos, notifications, or settings.
       </p>
 
-      <h3>Al consumir la última unidad</h3>
+      <h3>When the last unit is used</h3>
 
       <p>
-        Si reduces la cantidad de una ficha hasta cero, la aplicación muestra el
-        aviso «¿Eliminar producto?». Esa confirmación utiliza el mismo borrado
-        que <strong>Eliminar producto</strong>: elimina la ficha y, si era la
-        última de ese producto, también el producto y su fotografía. No es el
-        borrado de la papelera, que conserva el producto.
+        If you reduce an entry’s quantity to zero, the app displays the “Delete product?” prompt. This confirmation uses the same deletion as <strong>Delete product</strong>: it deletes the entry and, if it was the product’s last entry, the product and its photo as well. This is not the trash-bin deletion, which retains the product.
       </p>
 
-      <h3>Eliminar fotografías</h3>
+      <h3>Delete photos</h3>
 
       <p>
-        La aplicación no tiene un botón para eliminar únicamente la fotografía de
-        un producto y conservar el producto. La fotografía local se elimina
-        cuando:
+        The app does not have a button to delete only a product’s photo while keeping the product. The local photo is deleted when:
       </p>
 
       <ul>
-        <li>eliminas el producto al que pertenece (última ficha);</li>
+        <li>you delete the product it belongs to (last entry);</li>
         <li>
-          guardas una fotografía nueva para ese producto y la anterior ya no está
-          referenciada;
+          you save a new photo for that product and the old one is no longer referenced;
         </li>
         <li>
-          la app limpia al iniciar imágenes internas que ya no pertenecen a
-          ningún producto;
+          the app cleans up internal images at startup that no longer belong to any product;
         </li>
-        <li>borras los datos de la aplicación o la desinstalas.</li>
+        <li>you clear the app’s data or uninstall it.</li>
       </ul>
 
       <p>
-        Las imágenes de Open Food Facts no son fotografías tuyas: son imágenes
-        públicas que la app descarga para mostrarlas. ExpiryTracker no sube tus
-        fotografías a Open Food Facts ni a ningún otro servidor.
+        Open Food Facts images are not your photos: they are public images the app downloads for display. ExpiryTracker does not upload your photos to Open Food Facts or any other server.
       </p>
 
-      <h3>Eliminar notificaciones</h3>
+      <h3>Delete notificaciones</h3>
 
       <p>
-        Las notificaciones activas del centro no se pueden borrar directamente:
-        primero hay que archivarlas. Para eliminar una notificación archivada:
+        Active notifications in the center cannot be deleted directly: they must first be archived. To delete an archived notification:
       </p>
 
       <ol>
         <li>
-          Abre <strong>Notificaciones</strong> y entra en la pestaña
-          <strong>Archivadas</strong>.
+          Open <strong>Notifications</strong> and go to the
+          <strong>Archived</strong>.
         </li>
         <li>
-          Pulsa la papelera de la notificación y confirma <strong>Eliminar</strong>,
-          o pulsa <strong>Vaciar archivadas</strong> y confirma
-          <strong>Vaciar</strong>.
+          Tap the notification’s trash icon and confirm <strong>Delete</strong>, or tap <strong>Clear archived</strong> and confirm
+          <strong>Clear</strong>.
         </li>
       </ol>
 
       <p>
-        El borrado es definitivo y solo afecta a las notificaciones archivadas.
-        No elimina las notificaciones activas, los productos, las fichas, las
-        fotografías ni los ajustes. Las notificaciones archivadas se eliminan
-        automáticamente a los 15 días.
+        Deletion is permanent and affects only archived notifications. It does not delete active notifications, products, entries, photos, or settings. Archived notifications are automatically deleted after 15 days.
       </p>
 
-      <h3>Eliminar ubicaciones y recordatorios</h3>
+      <h3>Delete locations and reminders</h3>
 
       <p>
-        Las ubicaciones se gestionan en <strong>Ajustes → Ubicaciones</strong>.
-        Puedes crear, editar y eliminar ubicaciones. Una ubicación solo se puede
-        eliminar si no tiene ninguna ficha asignada; si está en uso, la app te
-        pedirá que cambies primero esas fichas a otra ubicación. Al eliminar una
-        ubicación se elimina también su recordatorio personalizado.
+        Locations are managed under <strong>Settings → Locations</strong>. You can create, edit, and delete locations. A location can be deleted only if no entries are assigned to it; if it is in use, the app will ask you to move those entries to another location first. Deleting a location also deletes its custom reminder.
       </p>
 
       <p>
-        El interruptor <strong>Activar notificaciones</strong> de Ajustes activa
-        o desactiva los recordatorios. Al desactivarlos, la app cancela los
-        avisos pendientes programados en el dispositivo; si el sistema no permite
-        cancelar alguno, se reintenta en la siguiente sincronización. La
-        configuración global y los días personalizados por ubicación se
-        conservan para cuando vuelvas a activarlos. Los cambios de fecha,
-        cantidad o ubicación de una ficha también hacen que la app vuelva a
-        sincronizar los avisos pendientes.
+        The <strong>Enable notifications</strong> toggle in Settings enables or disables reminders. When disabled, the app cancels pending notifications scheduled on the device; if the system cannot cancel one, it retries during the next synchronization. The global settings and custom days per location are retained for when you enable them again. Changes to an entry’s date, quantity, or location also cause the app to synchronize pending notifications again.
       </p>
 
-      <h3>Eliminar ajustes e idioma</h3>
+      <h3>Delete settings and language</h3>
 
       <p>
-        Puedes cambiar el idioma, el horario, los días de antelación, los sonidos
-        y el estado de las notificaciones desde <strong>Ajustes</strong>. La
-        aplicación no incluye un botón para restablecer todos los ajustes a sus
-        valores iniciales. Para eliminarlos por completo hay que borrar los datos
-        de la aplicación desde Android o desinstalarla.
+        You can change the language, time, advance-notice days, sounds, and notification status from <strong>Settings</strong>. The app does not include a button to reset all settings to their initial values. To remove them completely, clear the app’s data through Android or uninstall it.
       </p>
     </section>
 
     <section id="todo" aria-labelledby="todo-title">
-      <h2 id="todo-title">Cómo eliminar todo el inventario o todos los datos</h2>
+      <h2 id="todo-title">How to delete all inventory or all data</h2>
 
       <div class="caution">
         <p>
-          <strong>No existe una opción de borrado total dentro de la
-          aplicación.</strong> ExpiryTracker no ofrece un botón para borrar de una
-          sola vez el inventario, el catálogo de productos, las fotografías, las
-          notificaciones y los ajustes.
+          <strong>There is no full-deletion option within the app.</strong> ExpiryTracker does not provide a button to delete the inventory, product catalog, photos, notifications, and settings all at once.
         </p>
       </div>
 
-      <p>Para vaciar el inventario desde la app:</p>
+      <p>To empty the inventory from the app:</p>
 
       <ol>
         <li>
-          En <strong>Inventario</strong>, usa <strong>Seleccionar</strong> y
-          <strong>Seleccionar todos</strong> para borrar las fichas visibles.
-          Repite la operación con otros filtros o búsquedas si hay fichas ocultas.
+          En <strong>Inventory</strong>, use <strong>Select</strong> y
+          <strong>Select todos</strong> to delete the visible entries. Repeat with other filters or searches if entries are hidden.
         </li>
         <li>
-          Ten en cuenta que este borrado múltiple solo elimina fichas. No elimina
-          los productos ni las fotografías. Si quieres eliminar también el
-          producto y su foto, no uses la papelera en su última ficha: abre esa
-          ficha, pulsa <strong>Editar producto</strong> y usa
-          <strong>Eliminar producto</strong>.
+          Keep in mind that this bulk deletion removes entries only. It does not delete products or photos. If you also want to delete the product and its photo, do not use the trash icon on its last entry: open that entry, tap <strong>Edit product</strong> and use
+          <strong>Delete product</strong>.
         </li>
       </ol>
 
       <p>
-        Si ya has borrado todas las fichas de un producto con la papelera o en
-        lote, el registro del producto y su fotografía pueden permanecer en la
-        base local aunque ya no aparezcan en el inventario. La app los reutiliza
-        si vuelves a añadir el mismo producto con el mismo código de barras, pero
-        no ofrece una pantalla de catálogo para borrarlos por separado. Para
-        eliminarlos, borra los datos de la aplicación o desinstálala.
+        If you have already deleted all entries for a product using the trash icon or bulk deletion, the product record and its photo may remain in the local database even though they no longer appear in the inventory. The app reuses them if you add the same product again with the same barcode, but it does not provide a catalog screen to delete them separately. To remove them, clear the app’s data or uninstall it.
       </p>
 
-      <p>Para borrar todo el almacenamiento local de una vez:</p>
+      <p>To clear all local storage at once:</p>
 
       <ul>
         <li>
-          <strong>Borrar datos desde Android.</strong> Abre los ajustes de
-          Android, entra en <strong>Aplicaciones → ExpiryTracker →
-          Almacenamiento</strong> y pulsa <strong>Borrar datos</strong> (o
-          «Borrar almacenamiento», según la versión de Android). Esta acción
-          elimina la base de datos, las fotografías, los ajustes, el historial de
-          notificaciones y las copias internas de la app.
+          <strong>Clear data through Android.</strong> Open Android Settings, go to <strong>Apps → ExpiryTracker → Storage</strong> and tap <strong>Clear data</strong> (or “Clear storage,” depending on the Android version). This action deletes the database, photos, settings, notification history, and the app’s internal copies.
         </li>
         <li>
-          <strong>Desinstalar la aplicación.</strong> Android elimina normalmente
-          el almacenamiento interno de la app. El resultado exacto depende de la
-          versión de Android y del fabricante.
+          <strong>Uninstall the app.</strong> Android normally removes the app’s internal storage. The exact result depends on the Android version and manufacturer.
         </li>
       </ul>
 
       <p>
-        Ninguna de estas opciones borra las copias de seguridad que Android
-        hubiera realizado anteriormente. Si el sistema restaura una copia al
-        reinstalar o al cambiar de dispositivo, los datos pueden volver a
-        aparecer.
+        Neither option deletes backups Android may have previously made. If the system restores a backup when reinstalling or changing devices, the data may reappear.
       </p>
     </section>
 
     <section id="permanece" aria-labelledby="permanece-title">
-      <h2 id="permanece-title">Qué puede permanecer después de una eliminación</h2>
+      <h2 id="permanece-title">What may remain after deletion</h2>
 
       <ul>
         <li>
-          <strong>Productos y fotografías.</strong> Eliminar una ficha con la
-          papelera o en lote conserva el producto y su fotografía. Aunque se
-          eliminen todas las fichas de un producto, su registro y su imagen pueden
-          seguir en la base local. Para borrarlos, usa
-          <strong>Eliminar producto</strong> en la última ficha o borra los datos
-          de la app.
+          <strong>Products and photos.</strong> Deleting an entry with the trash icon or in bulk retains the product and its photo. Even if all entries for a product are deleted, its record and image may remain in the local database. To delete them, use
+          <strong>Delete product</strong> on the last entry or clear the app’s data.
         </li>
         <li>
-          <strong>Notificaciones.</strong> Eliminar productos o fichas no borra el
-          historial de notificaciones. Los avisos archivados permanecen hasta que
-          los elimines o hasta que venza su periodo de 15 días. Los avisos activos
-          no se eliminan por antigüedad: permanecen hasta que los archives (y,
-          desde ese momento, se aplica el plazo de 15 días) o hasta que borres los
-          datos de la app.
+          <strong>Notifications.</strong> Deleting products or entries does not delete notification history. Archived notifications remain until you delete them or their 15-day period expires. Active notifications are not deleted based on age: they remain until you archive them (the 15-day period then applies) or until you clear the app’s data.
         </li>
         <li>
-          <strong>Ajustes, idioma, ubicaciones y recordatorios.</strong> Los
-          ajustes y el idioma permanecen hasta que borres los datos de la
-          aplicación o la desinstales. Las ubicaciones y los recordatorios pueden
-          eliminarse desde Ajustes en los casos indicados anteriormente.
+          <strong>Settings, language, locations, and reminders.</strong> Settings and language remain until you clear the app’s data or uninstall it. Locations and reminders can be deleted through Settings in the cases described above.
         </li>
         <li>
-          <strong>Copias internas de migración.</strong> Algunas actualizaciones
-          crean una copia verificada de la base de datos antes de modificarla.
-          Esa copia puede contener el inventario y no se elimina desde la
-          interfaz de la app. Se borra al borrar los datos de la aplicación o al
-          desinstalarla, y puede incluirse en las copias de seguridad de Android.
+          <strong>Internal migration copies.</strong> Some updates create a verified database copy before modifying it. This copy may contain inventory data and cannot be deleted through the app interface. It is removed when you clear the app’s data or uninstall it, and it may be included in Android backups.
         </li>
         <li>
-          <strong>Copias de seguridad de Android.</strong> Son independientes de
-          la app. No se borran automáticamente al eliminar datos o desinstalar, y
-          pueden restaurar información que ya habías borrado.
+          <strong>Android backups.</strong> They are independent of the app. They are not automatically deleted when clearing data or uninstalling, and they may restore information you had already deleted.
         </li>
       </ul>
     </section>
 
     <section id="desinstalar" aria-labelledby="desinstalar-title">
-      <h2 id="desinstalar-title">Desinstalar la aplicación o borrar sus datos</h2>
+      <h2 id="desinstalar-title">Uninstall the app or clear its data</h2>
 
       <p>
-        Al desinstalar ExpiryTracker, Android elimina normalmente los datos
-        internos de la aplicación: la base de datos SQLite, las fotografías, los
-        ajustes, el historial de notificaciones y las copias internas. También
-        puedes usar la opción <strong>Borrar datos</strong> de los ajustes de
-        Android para vaciar el almacenamiento de la app sin desinstalarla.
+        When you uninstall ExpiryTracker, Android normally removes the app’s internal data: the SQLite database, photos, settings, notification history, and internal copies. You can also use the <strong>Clear data</strong> option in Android Settings to clear the app’s storage without uninstalling it.
       </p>
 
       <p>
-        Estas acciones eliminan los datos presentes en el dispositivo, pero
-        <strong>no borran automáticamente las copias de seguridad de
-        Android</strong>. Si al reinstalar la aplicación el sistema restaura una
-        copia, los datos pueden volver a aparecer. Las copias se gestionan desde
-        los ajustes de copia de seguridad de Android o de la cuenta de Google.
+        These actions remove the data stored on the device, but
+        <strong>do not automatically delete Android backups</strong>. If the system restores a backup when you reinstall the app, the data may reappear. Backups are managed through Android’s backup settings or your Google account.
       </p>
     </section>
 
     <section id="copias" aria-labelledby="copias-title">
-      <h2 id="copias-title">Copias de seguridad de Android</h2>
+      <h2 id="copias-title">Android backups</h2>
 
       <p>
-        ExpiryTracker <strong>no desactiva las copias de seguridad</strong> del
-        sistema operativo y su manifiesto no declara reglas de exclusión. Si el
-        usuario tiene activada la copia de seguridad de Android, el sistema puede
-        incluir en ella:
+        ExpiryTracker <strong>does not disable backups</strong> of the operating system, and its manifest does not declare exclusion rules. If the user has Android backup enabled, the system may include:
       </p>
 
       <ul>
         <li>
-          la base de datos SQLite con el inventario, las ubicaciones, los
-          recordatorios y el historial de notificaciones;
+          the SQLite database containing inventory, locations, reminders, and notification history;
         </li>
-        <li>las fotografías guardadas en los archivos internos de la app;</li>
+        <li>photos stored in the app’s internal files;</li>
         <li>
-          los ajustes, el idioma y el registro de avisos programados guardados en
-          AsyncStorage;
+          settings, language, and the scheduled-notification log stored in AsyncStorage;
         </li>
-        <li>las posibles copias internas de migración.</li>
+        <li>any internal migration copies.</li>
       </ul>
 
       <p>
-        Esa copia la realiza y la almacena el sistema operativo, no
-        ExpiryTracker, y puede quedar asociada a la cuenta de Google del usuario.
-        La aplicación no puede borrarla ni restaurarla de forma selectiva. El
-        usuario puede revisar, gestionar o desactivar las copias desde los
-        ajustes de su dispositivo o de su cuenta de Google.
+        That backup is created and stored by the operating system, not ExpiryTracker, and may be associated with the user’s Google account. The app cannot selectively delete or restore it. Users can review, manage, or disable backups through their device settings or Google account.
       </p>
 
       <p>
-        Las copias de seguridad pueden tardar en rotarse o eliminarse según la
-        configuración y el comportamiento de Android. Por eso no es posible
-        prometer que una copia desaparezca inmediatamente después de eliminar los
-        datos de la aplicación.
+        Backups may take time to rotate or be deleted depending on Android settings and behavior. Therefore, it is not possible to guarantee that a backup will disappear immediately after app data is deleted.
       </p>
     </section>
 
     <section id="externos" aria-labelledby="externos-title">
-      <h2 id="externos-title">Servicios externos</h2>
+      <h2 id="externos-title">External services</h2>
 
       <h3>Open Food Facts</h3>
 
       <p>
-        Cuando usas la búsqueda de productos por código de barras, ExpiryTracker
-        envía ese código a <code>world.openfoodfacts.org</code> mediante una
-        petición HTTPS. La petición incluye el código de barras en la propia URL.
-        ExpiryTracker no añade a esa petición ningún dato del inventario, ninguna
-        cuenta de usuario ni ningún identificador del dispositivo o de la
-        instalación.
+        When you use barcode product search, ExpiryTracker sends that code to <code>world.openfoodfacts.org</code> through an HTTPS request. The request includes the barcode in the URL itself. ExpiryTracker does not add any inventory data, user account, or device or installation identifier to that request.
       </p>
 
       <p>
-        Open Food Facts también aloja imágenes públicas de productos. Si el
-        producto consultado tiene una imagen asociada, la aplicación puede
-        descargarla desde los servidores de Open Food Facts para mostrarla en
-        pantalla. Esa descarga se limita a la dirección pública de la imagen y no
-        transmite el inventario ni tus fotografías personales.
+        Open Food Facts also hosts public product images. If the queried product has an associated image, the app may download it from Open Food Facts servers for display. This download is limited to the public image URL and does not transmit your inventory or personal photos.
       </p>
 
       <p>
-        El tratamiento de esas solicitudes corresponde a Open Food Facts y está
-        sujeto a sus propias condiciones y política de privacidad. ExpiryTracker
-        no puede eliminar ni modificar datos tratados directamente por Open Food
-        Facts; para cualquier solicitud relacionada con ese servicio, debes
-        dirigirte a Open Food Facts.
+        The processing of these requests is handled by Open Food Facts and is subject to its own terms and privacy policy. ExpiryTracker cannot delete or modify data processed directly by Open Food Facts; for any request related to that service, please contact Open Food Facts.
       </p>
 
-      <h3>Google Forms (comentarios)</h3>
+      <h3>Google Forms (feedback)</h3>
 
       <p>
-        La aplicación incluye una opción para enviar comentarios que abre un
-        formulario externo alojado por Google Forms. Si decides utilizarlo, el
-        formulario se abre fuera de ExpiryTracker, en el navegador, y la
-        aplicación no guarda ni recibe ninguna de las respuestas.
+        The app includes an option to submit feedback that opens an external form hosted by Google Forms. If you choose to use it, the form opens outside ExpiryTracker in your browser, and the app does not store or receive any of the responses.
       </p>
 
       <p>
-        El tratamiento de ese formulario lo realiza Google conforme a sus propias
-        condiciones y política de privacidad, y las respuestas se custodian fuera
-        de ExpiryTracker. La aplicación no puede eliminarlas directamente.
+        Google processes that form in accordance with its own terms and privacy policy, and responses are stored outside ExpiryTracker. The app cannot delete them directly.
       </p>
     </section>
 
     <section id="retencion" aria-labelledby="retencion-title">
-      <h2 id="retencion-title">Retención de datos</h2>
+      <h2 id="retencion-title">Data retention</h2>
 
       <ul>
         <li>
-          <strong>Inventario, fotografías, ubicaciones, recordatorios y
-          ajustes:</strong> permanecen en el dispositivo hasta que los elimines,
-          borres los datos de la aplicación o la desinstales, sin perjuicio de
-          las copias de seguridad de Android.
+          <strong>Inventory, photos, locations, reminders, and settings:</strong> remain on the device until you delete them, clear the app’s data, or uninstall it, subject to Android backups.
         </li>
         <li>
-          <strong>Notificaciones archivadas:</strong> se conservan 15 días desde
-          que se archivan y después se eliminan automáticamente. Puedes borrarlas
-          antes manualmente.
+          <strong>Archived notifications:</strong> are retained for 15 days from the time they are archived and then deleted automatically. You can delete them manually sooner.
         </li>
         <li>
-          <strong>Notificaciones activas:</strong> no se eliminan por antigüedad.
-          Permanecen hasta que las archives; desde ese momento se aplica el plazo
-          de 15 días. También desaparecen si borras los datos de la aplicación.
+          <strong>Notifications activas:</strong> are not deleted based on age. They remain until you archive them; the 15-day period applies from that point. They also disappear if you clear the app’s data.
         </li>
         <li>
-          <strong>Copias internas de migración:</strong> permanecen hasta que
-          borres los datos de la aplicación o la desinstales. La app no las
-          elimina por separado.
+          <strong>Internal migration copies:</strong> remain until you clear the app’s data or uninstall it. The app does not delete them separately.
         </li>
         <li>
-          <strong>Caché de consultas:</strong> permanece en memoria hasta que se
-          cierra el proceso de la aplicación.
+          <strong>Lookup cache:</strong> remains in memory until the app process closes.
         </li>
         <li>
-          <strong>Copias de seguridad de Android:</strong> se rigen por la
-          configuración y los plazos de Android y de la cuenta de Google. La app
-          no controla su rotación ni su eliminación.
+          <strong>Android backups:</strong> are governed by Android and Google account settings and retention periods. The app does not control their rotation or deletion.
         </li>
         <li>
-          <strong>Open Food Facts y Google Forms:</strong> se rigen por sus
-          propias políticas. La app no controla sus periodos de conservación.
+          <strong>Open Food Facts and Google Forms:</strong> are governed by their own policies. The app does not control their retention periods.
         </li>
       </ul>
     </section>
 
     <section id="no-almacena" aria-labelledby="no-almacena-title">
-      <h2 id="no-almacena-title">Qué no almacena ExpiryTracker</h2>
+      <h2 id="no-almacena-title">What ExpiryTracker does not store</h2>
 
       <ul>
-        <li>No hay cuentas de usuario ni servidores propios de ExpiryTracker.</li>
+        <li>There are no user accounts or ExpiryTracker-owned servers.</li>
         <li>
-          El inventario no se sube ni se sincroniza con la nube. Las copias de
-          seguridad de Android se describen en el apartado correspondiente.
+          The inventory is not uploaded or synchronized with the cloud. Android backups are described in the relevant section.
         </li>
         <li>
-          No hay analítica, publicidad ni SDK de seguimiento, y no se utilizan
-          identificadores publicitarios del dispositivo.
+          There is no analytics, advertising, or tracking SDK, and device advertising IDs are not used.
         </li>
         <li>
-          No hay notificaciones push remotas ni registro del dispositivo en
-          servidores ajenos: los avisos se generan y se programan localmente.
+          There are no remote push notifications or device registrations on third-party servers: notifications are generated and scheduled locally.
         </li>
         <li>
-          No se envían tus fotografías personales a Open Food Facts ni a otros
-          servicios.
+          Your personal photos are not sent to Open Food Facts or other services.
         </li>
         <li>
-          No se vende ni se comparte el inventario con terceros desde la
-          aplicación.
+          The app does not sell or share your inventory with third parties.
         </li>
       </ul>
 
       <p>
-        La única información que sale del dispositivo cuando usas las funciones
-        correspondientes es el código de barras consultado y la solicitud de la
-        imagen pública del producto a Open Food Facts, además de la apertura del
-        formulario de comentarios cuando tú lo eliges.
+        The only information that leaves the device when you use the relevant features is the queried barcode and the request for the product’s public image from Open Food Facts, as well as opening the feedback form when you choose to do so.
       </p>
     </section>
 
     <section id="contacto" aria-labelledby="contacto-title">
-      <h2 id="contacto-title">Asistencia y contacto</h2>
+      <h2 id="contacto-title">Support and contact</h2>
 
       <p>
-        Si necesitas ayuda para localizar o eliminar datos, o tienes una consulta
-        relacionada con la privacidad de ExpiryTracker, puedes escribir a:
+        If you need help locating or deleting data, or have a question about ExpiryTracker privacy, you can email:
       </p>
 
       <p>
@@ -940,28 +764,23 @@
       </p>
 
       <p>
-        Para poder ayudarte, indica la versión de la aplicación y el tipo de dato
-        que quieres eliminar. No adjuntes fotografías de productos ni información
-        del inventario que no quieras compartir.
+        To help us assist you, include the app version and the type of data you want to delete. Do not attach product photos or inventory information you do not wish to share.
       </p>
     </section>
 
     <section id="privacidad" aria-labelledby="privacidad-title">
-      <h2 id="privacidad-title">Política de privacidad</h2>
+      <h2 id="privacidad-title">Privacy Policy</h2>
 
       <p>
-        Esta página complementa la
-        <a href="privacy-policy.html">política de privacidad de ExpiryTracker</a>,
-        que describe con más detalle el almacenamiento local, las copias de
-        seguridad de Android, las consultas a Open Food Facts y el tratamiento de
-        los comentarios enviados mediante Google Forms.
+        This page supplements the
+        <a href="privacy-policy.html">ExpiryTracker Privacy Policy</a>, which describes local storage, Android backups, Open Food Facts lookups, and the processing of feedback submitted through Google Forms in greater detail.
       </p>
     </section>
 
     <footer>
       <p>
         ExpiryTracker ·
-        <a href="privacy-policy.html">Política de privacidad</a> ·
+        <a href="privacy-policy.html">Privacy Policy</a> ·
         <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
       </p>
     </footer>

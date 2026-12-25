@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Information about ExpiryTracker data storage and deletion.">
+  <meta name="description" content="Information about Expiry Tracker data storage and deletion.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <title>Data Deletion - ExpiryTracker</title>
+  <title>Data Deletion - Expiry Tracker</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -306,14 +306,14 @@
 
   <main id="contenido">
     <header>
-      <h1>ExpiryTracker Data Deletion</h1>
+      <h1>Expiry Tracker Data Deletion</h1>
       <p class="meta">
         <strong>Last updated:</strong>
         <time datetime="2026-12-25">December 25, 2026</time>
       </p>
       <p class="lead">
-        ExpiryTracker stores your inventory, photos and settings in your device’s
-        internal storage. There are no user accounts or ExpiryTracker servers of
+        Expiry Tracker stores your inventory, photos and settings in your device’s
+        internal storage. There are no user accounts or Expiry Tracker servers of
         its own, and your inventory is not synchronised with the cloud. That is
         why most deletions take place on the device itself.
       </p>
@@ -342,7 +342,7 @@
         <li><a href="#copias">Android backups</a></li>
         <li><a href="#externos">External services</a></li>
         <li><a href="#retencion">Data retention</a></li>
-        <li><a href="#no-almacena">What ExpiryTracker does not store</a></li>
+        <li><a href="#no-almacena">What Expiry Tracker does not store</a></li>
         <li><a href="#contacto">Support and contact</a></li>
         <li><a href="#privacidad">Privacy policy</a></li>
       </ul>
@@ -352,14 +352,14 @@
       <h2 id="almacenamiento-title">How data is stored</h2>
 
       <p>
-        ExpiryTracker works without creating an account or signing in. Your
+        Expiry Tracker works without creating an account or signing in. Your
         information is stored locally on your device and is not sent to
-        ExpiryTracker servers. The app uses the following storage locations:
+        Expiry Tracker servers. The app uses the following storage locations:
       </p>
 
       <ul>
         <li>
-          <strong>SQLite</strong> (<code>expirytracker.db</code>): products
+          <strong>SQLite</strong> (<code>Expiry Tracker.db</code>): products
           (including the unit of measure <code>unit</code>), inventory entries
           (including notes <code>notes</code> and the purchase date
           <code>purchase_date</code>), category definitions
@@ -372,7 +372,7 @@
         <li>
           <strong>AsyncStorage</strong>: app preferences, language, onboarding
           status, local log of scheduled notices and theme preference under the
-          key <code>expirytracker.theme</code>.
+          key <code>Expiry Tracker.theme</code>.
         </li>
         <li>
           <strong>Internal files</strong> (<code>files/images/</code>): photos
@@ -383,9 +383,9 @@
       <p>
         A temporary in-memory cache for barcode lookups and internal database
         copies created during some updates
-        (<code>expirytracker-backup-*.db</code>) may also exist, in addition to
+        (<code>Expiry Tracker-backup-*.db</code>) may also exist, in addition to
         the migration logs in SQLite. None of these items is sent to an
-        ExpiryTracker server.
+        Expiry Tracker server.
       </p>
     </section>
 
@@ -461,7 +461,7 @@
               <td>
                 Notifications, lead days, time, sounds, language, onboarding,
                 scheduled notice log and interface theme
-                (<code>expirytracker.theme</code>, with values
+                (<code>Expiry Tracker.theme</code>, with values
                 <code>system</code>, <code>light</code> or <code>dark</code>), in
                 AsyncStorage.
               </td>
@@ -493,7 +493,7 @@
               <th scope="row">Internal migration copies and logs</th>
               <td>
                 Database copies created before some updates
-                (<code>expirytracker-backup-*.db</code>), in internal files, and
+                (<code>Expiry Tracker-backup-*.db</code>), in internal files, and
                 <code>migration_repairs</code> and
                 <code>migration_metadata_audit</code> logs, in SQLite.
               </td>
@@ -630,7 +630,7 @@
 
       <p>
         Open Food Facts images are not your photos: they are public images that
-        the app downloads for display. ExpiryTracker does not upload your photos
+        the app downloads for display. Expiry Tracker does not upload your photos
         to Open Food Facts or any other server.
       </p>
 
@@ -715,7 +715,7 @@
         <strong>Settings → Appearance</strong>, and the notification time, lead
         days, sounds and notification status in
         <strong>Settings → Reminders</strong>. The theme is stored in
-        AsyncStorage under the key <code>expirytracker.theme</code> (System,
+        AsyncStorage under the key <code>Expiry Tracker.theme</code> (System,
         Light or Dark). The app does not include a button to reset all settings
         to their initial values. To remove them completely, clear the app’s data
         through Android or uninstall it.
@@ -728,7 +728,7 @@
       <div class="caution">
         <p>
           <strong>There is no full-deletion option inside the app.</strong>
-          ExpiryTracker does not offer a single button to delete the inventory,
+          Expiry Tracker does not offer a single button to delete the inventory,
           the product catalogue, photos, notices and settings all at once.
         </p>
       </div>
@@ -767,7 +767,7 @@
       <ul>
         <li>
           <strong>Clear data from Android.</strong> Open Android Settings, go to
-          <strong>Apps → ExpiryTracker → Storage</strong> and tap
+          <strong>Apps → Expiry Tracker → Storage</strong> and tap
           <strong>Clear data</strong> (or “Clear storage”, depending on the
           Android version). This action deletes the database (including products,
           entries, notes, categories, notices and migration logs), photos,
@@ -822,7 +822,7 @@
         <li>
           <strong>Internal migration copies and logs.</strong> Some updates
           create a verified copy of the database before modifying it
-          (<code>expirytracker-backup-*.db</code>), and logs may remain in
+          (<code>Expiry Tracker-backup-*.db</code>), and logs may remain in
           <code>migration_repairs</code> and
           <code>migration_metadata_audit</code>. The copy may contain your
           inventory, and the logs include references to products, barcodes,
@@ -842,7 +842,7 @@
       <h2 id="desinstalar-title">Uninstalling the app or clearing its data</h2>
 
       <p>
-        When you uninstall ExpiryTracker, Android normally deletes the app’s
+        When you uninstall Expiry Tracker, Android normally deletes the app’s
         internal data: the SQLite database (including products, entries, notes,
         categories, notice status and migration logs), photos, settings, theme,
         notification history and internal copies. You can also use the
@@ -863,7 +863,7 @@
       <h2 id="copias-title">Android backups</h2>
 
       <p>
-        ExpiryTracker <strong>does not disable operating-system backups</strong>,
+        Expiry Tracker <strong>does not disable operating-system backups</strong>,
         and its manifest does not declare exclusion rules. If the user has
         Android backup enabled, the system may include:
       </p>
@@ -884,7 +884,7 @@
 
       <p>
         That backup is created and stored by the operating system, not by
-        ExpiryTracker, and may be associated with the user’s Google account. The
+        Expiry Tracker, and may be associated with the user’s Google account. The
         app cannot selectively delete or restore it. The user can review, manage
         or disable backups in their device or Google account settings.
       </p>
@@ -902,22 +902,22 @@
       <h3>Open Food Facts</h3>
 
       <p>
-        When you use barcode product search, ExpiryTracker sends that barcode to
+        When you use barcode product search, Expiry Tracker sends that barcode to
         <code>world.openfoodfacts.org</code> in an HTTPS request to the endpoint
         <code>https://world.openfoodfacts.org/api/v2/product</code>. The request
         includes the barcode in the URL itself, requests the fields
         <code>product_name,product_name_es,brands,image_url</code> (name, Spanish
         name where available, brand and image URL) and identifies itself with the
         header
-        <code>User-Agent: ExpiryTracker/1.1.0 (expirytracker.app@gmail.com)</code>.
+        <code>User-Agent: Expiry Tracker/1.1.0 (Expiry Tracker.app@gmail.com)</code>.
         The category is neither requested nor retrieved from Open Food Facts: it
         is selected manually in the app. The email address in the
-        <code>User-Agent</code> header is ExpiryTracker’s contact address, not
+        <code>User-Agent</code> header is Expiry Tracker’s contact address, not
         the user’s.
       </p>
 
       <p>
-        ExpiryTracker does not add any inventory data, user account or device or
+        Expiry Tracker does not add any inventory data, user account or device or
         installation identifier to that request. As with any HTTP request, Open
         Food Facts may receive the IP address and technical connection data.
       </p>
@@ -931,7 +931,7 @@
 
       <p>
         Those requests are handled by Open Food Facts and are subject to its own
-        terms and privacy policy. ExpiryTracker cannot delete or modify data
+        terms and privacy policy. Expiry Tracker cannot delete or modify data
         processed directly by Open Food Facts; for any request relating to that
         service, you must contact Open Food Facts.
       </p>
@@ -941,13 +941,13 @@
       <p>
         The app includes an option to send feedback that opens an external form
         hosted by Google Forms. If you choose to use it, the form opens outside
-        ExpiryTracker, in your browser, and the app neither stores nor receives
+        Expiry Tracker, in your browser, and the app neither stores nor receives
         any of the responses.
       </p>
 
       <p>
         That form is processed by Google under its own terms and privacy policy,
-        and the responses are kept outside ExpiryTracker. The app cannot delete
+        and the responses are kept outside Expiry Tracker. The app cannot delete
         them directly.
       </p>
     </section>
@@ -1003,10 +1003,10 @@
     </section>
 
     <section id="no-almacena" aria-labelledby="no-almacena-title">
-      <h2 id="no-almacena-title">What ExpiryTracker does not store</h2>
+      <h2 id="no-almacena-title">What Expiry Tracker does not store</h2>
 
       <ul>
-        <li>There are no user accounts, and ExpiryTracker has no servers of its own.</li>
+        <li>There are no user accounts, and Expiry Tracker has no servers of its own.</li>
         <li>
           Your inventory is not uploaded or synchronised with the cloud. Android
           backups are described in the corresponding section.
@@ -1041,11 +1041,11 @@
 
       <p>
         If you need help locating or deleting data, or have a question about
-        ExpiryTracker’s privacy, you can write to:
+        Expiry Tracker’s privacy, you can write to:
       </p>
 
       <p>
-        <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
+        <a href="mailto:Expiry Tracker.app@gmail.com">Expiry Tracker.app@gmail.com</a>
       </p>
 
       <p>
@@ -1060,7 +1060,7 @@
 
       <p>
         This page complements the
-        <a href="privacy-policy-EN.html">ExpiryTracker Privacy Policy</a>, which
+        <a href="privacy-policy-EN.html">Expiry Tracker Privacy Policy</a>, which
         describes local storage, Android backups, Open Food Facts lookups and the
         processing of feedback submitted through Google Forms in more detail.
       </p>
@@ -1068,9 +1068,9 @@
 
     <footer>
       <p>
-        ExpiryTracker ·
+        Expiry Tracker ·
         <a href="privacy-policy-EN.html">Privacy policy</a> ·
-        <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
+        <a href="mailto:Expiry Tracker.app@gmail.com">Expiry Tracker.app@gmail.com</a>
       </p>
     </footer>
   </main>

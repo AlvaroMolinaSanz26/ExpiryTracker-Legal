@@ -309,8 +309,7 @@
       <h1>Eliminación de datos de ExpiryTracker</h1>
       <p class="meta">
         <strong>Última actualización:</strong>
-        <time datetime="2026-12-02">2 de diciembre de 2026</time><br>
-        <strong>Versión de la aplicación:</strong> 1.0.9
+        <time datetime="2026-12-25">25 de diciembre de 2026</time>
       </p>
       <p class="lead">
         ExpiryTracker guarda el inventario, las fotografías y los ajustes en el
@@ -324,12 +323,13 @@
     <div class="notice">
       <p>
         <strong>En resumen:</strong> la aplicación permite eliminar productos,
-        fichas del inventario, fotografías asociadas, notificaciones archivadas y
-        ubicaciones sin fichas. Los ajustes pueden cambiarse, pero no eliminarse
-        por separado. No existe un botón único para borrar de una vez todo el
-        almacenamiento local. Para eso hay que usar la opción «Borrar datos» de
-        Android o desinstalar la aplicación. Ninguna de estas acciones borra
-        automáticamente las copias de seguridad que Android hubiera realizado.
+        fichas del inventario, imágenes de productos, notificaciones archivadas
+        y ubicaciones sin fichas. Los ajustes pueden cambiarse, pero no
+        eliminarse por separado. No existe un botón único para borrar de una vez
+        todo el almacenamiento local. Para eso hay que usar la opción «Borrar
+        datos» de Android o desinstalar la aplicación. Ninguna de estas acciones
+        borra automáticamente las copias de seguridad que Android hubiera
+        realizado.
       </p>
     </div>
 
@@ -362,14 +362,21 @@
 
       <ul>
         <li>
-          <strong>SQLite</strong> (<code>expirytracker.db</code>): productos,
-          fichas del inventario, ubicaciones, recordatorios personalizados por
-          ubicación, historial de notificaciones y un registro interno de
-          reparaciones de migración.
+          <strong>SQLite</strong> (<code>expirytracker.db</code>): productos
+          (incluida la unidad de medida <code>unit</code>), fichas del
+          inventario (incluidas las notas <code>notes</code> y la fecha de compra
+          <code>purchase_date</code>), definiciones de categorías
+          (<code>product_categories</code>), ubicaciones, recordatorios
+          personalizados por ubicación, historial de notificaciones, estado de
+          los avisos de productos caducados
+          (<code>expired_product_notice_states</code>) y registros internos de
+          migración (<code>migration_repairs</code> y
+          <code>migration_metadata_audit</code>).
         </li>
         <li>
           <strong>AsyncStorage</strong>: preferencias de la aplicación, idioma,
-          estado del onboarding y registro local de avisos programados.
+          estado del onboarding, registro local de avisos programados y
+          preferencia de tema con la clave <code>expirytracker.theme</code>.
         </li>
         <li>
           <strong>Archivos internos</strong> (<code>files/images/</code>):
@@ -380,8 +387,9 @@
       <p>
         También puede existir una caché temporal en memoria para las consultas de
         códigos de barras y copias internas de la base de datos creadas durante
-        algunas actualizaciones. Ninguno de estos elementos se envía a un
-        servidor de ExpiryTracker.
+        algunas actualizaciones (<code>expirytracker-backup-*.db</code>), además
+        de los registros de migración en SQLite. Ninguno de estos elementos se
+        envía a un servidor de ExpiryTracker.
       </p>
     </section>
 
@@ -404,10 +412,26 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Inventario</th>
+              <th scope="row">Inventario y fichas</th>
               <td>
-                Nombre, marca, categoría, código de barras, fecha de caducidad,
-                cantidad y ubicación. En SQLite.
+                Nombre (y nombre en español cuando esté disponible), marca,
+                categoría elegida manualmente, código de barras, URL de la
+                imagen, origen del registro, unidad de medida, fecha de
+                caducidad, cantidad, ubicación, notas (texto libre, que puede
+                contener datos personales) y fecha de compra. En SQLite
+                (<code>products</code> e <code>inventory_items</code>).
+              </td>
+              <td>
+                No, salvo la consulta a Open Food Facts descrita en el apartado
+                de servicios externos.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Categorías</th>
+              <td>
+                Etiqueta, icono, orden y origen del icono de las categorías
+                predefinidas y personalizadas, en SQLite
+                (<code>product_categories</code>).
               </td>
               <td>No.</td>
             </tr>
@@ -415,7 +439,7 @@
               <th scope="row">Tus fotografías</th>
               <td>
                 Imágenes tomadas o elegidas para un producto, en los archivos
-                internos de la app.
+                internos de la app (<code>files/images/</code>).
               </td>
               <td>
                 No. No se suben a Open Food Facts ni a otros servidores.
@@ -434,33 +458,52 @@
             <tr>
               <th scope="row">Ubicaciones y recordatorios</th>
               <td>
-                Ubicaciones creadas o personalizadas y días de aviso por
-                ubicación, en SQLite.
+                Ubicaciones creadas o personalizadas (etiqueta, icono y orden) y
+                días de aviso por ubicación, en SQLite.
               </td>
               <td>No.</td>
             </tr>
             <tr>
-              <th scope="row">Preferencias</th>
+              <th scope="row">Preferencias y tema</th>
               <td>
                 Notificaciones, días de antelación, hora, sonidos, idioma,
-                onboarding y registro de avisos programados, en AsyncStorage.
+                onboarding, registro de avisos programados y tema de la interfaz
+                (<code>expirytracker.theme</code>, con valores
+                <code>system</code>, <code>light</code> o <code>dark</code>), en
+                AsyncStorage.
               </td>
               <td>No.</td>
             </tr>
             <tr>
               <th scope="row">Historial de notificaciones</th>
               <td>
-                Avisos recibidos, estado de lectura y archivo, en SQLite.
+                Recordatorios recibidos, estado de lectura y archivo,
+                referencias internas de navegación y vínculos con fichas, en
+                SQLite.
               </td>
               <td>
                 No. Las notificaciones se generan en el propio dispositivo.
               </td>
             </tr>
             <tr>
-              <th scope="row">Copias internas de migración</th>
+              <th scope="row">Avisos de productos caducados</th>
+              <td>
+                Título, texto, fecha de caducidad y estado de lectura, archivo y
+                descarte (<code>read_at</code>, <code>archived_at</code> y
+                <code>cleared_at</code>) asociado a una ficha, en SQLite
+                (<code>expired_product_notice_states</code>).
+              </td>
+              <td>
+                No. Se genera y se gestiona en el propio dispositivo.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Copias y registros internos de migración</th>
               <td>
                 Copias de la base de datos creadas antes de algunas
-                actualizaciones, en archivos internos.
+                actualizaciones (<code>expirytracker-backup-*.db</code>), en
+                archivos internos, y registros <code>migration_repairs</code> y
+                <code>migration_metadata_audit</code>, en SQLite.
               </td>
               <td>
                 No, salvo que Android las incluya en una copia de seguridad.
@@ -478,11 +521,12 @@
               <th scope="row">Copias de seguridad de Android</th>
               <td>
                 Base de datos, fotografías, ajustes y otros datos internos que el
-                sistema decida copiar.
+                sistema decida copiar. Gestionadas por Android y, si está
+                activada, por la cuenta de Google del usuario.
               </td>
               <td>
-                Gestionadas por Android y, si está activada, por la cuenta de
-                Google del usuario.
+                Sí, si el sistema las almacena fuera del dispositivo. No las
+                realiza la aplicación.
               </td>
             </tr>
           </tbody>
@@ -503,31 +547,44 @@
 
       <ol>
         <li>
-          Abre la pantalla <strong>Inventario</strong> y despliega las acciones
-          de la ficha del producto.
+          Abre <strong>Inventario</strong> y entra en la ficha del producto.
         </li>
-        <li>Pulsa <strong>Editar producto</strong>.</li>
-        <li>Pulsa <strong>Eliminar producto</strong> y confirma con <strong>Eliminar</strong>.</li>
+        <li>
+          En <strong>Detalle del producto</strong>, pulsa
+          <strong>Eliminar producto</strong>. También puedes pulsar
+          <strong>Editar ficha</strong> y usar <strong>Eliminar producto</strong>
+          en la pantalla de edición.
+        </li>
+        <li>
+          En el aviso «¿Quieres eliminar este producto?», pulsa
+          <strong>Eliminar</strong>.
+        </li>
       </ol>
 
       <p>
-        Se elimina la ficha que estabas editando con todas sus unidades. Si era
-        la última ficha de ese producto, también se elimina el registro del
-        producto y su fotografía local, siempre que ningún otro producto siga
-        usando esa imagen. Si el producto tiene más fichas (por ejemplo, otra
-        fecha de caducidad u otra ubicación), solo se elimina la ficha abierta;
-        el producto y su fotografía se conservan.
+        Se elimina la ficha que estabas viendo o editando con todas sus
+        unidades, sus notas y su fecha de compra. Si era la última ficha de ese
+        producto, también se elimina el registro del producto (incluida su
+        unidad de medida) y su fotografía local, siempre que ningún otro
+        producto siga usando esa imagen. Si el producto tiene más fichas (por
+        ejemplo, otra fecha de caducidad u otra ubicación), solo se elimina la
+        ficha abierta; el producto, su unidad de medida y su fotografía se
+        conservan. El texto del aviso se adapta: si quedan más fichas, indica
+        que se eliminarán las cantidades y fechas de caducidad guardadas; si es
+        la última, avisa de que también se borrará la información guardada del
+        producto.
       </p>
 
       <h3>Eliminar solo una ficha del inventario</h3>
 
       <p>
         En <strong>Inventario</strong>, pulsa el icono de papelera de la ficha y
-        confirma con <strong>Eliminar</strong> en el aviso «¿Eliminar del
-        inventario?». Se elimina esa ficha y todas sus unidades, pero se
-        conservan el producto y su fotografía. La app puede reutilizarlos si
-        vuelves a añadir el mismo producto, por ejemplo al escanear de nuevo su
-        código de barras.
+        confirma con <strong>Eliminar</strong> en el aviso «¿Quieres eliminar
+        este producto?». Aunque el aviso use la palabra «producto», esta acción
+        solo elimina esa ficha y todas sus unidades, incluidas sus notas y su
+        fecha de compra; se conservan el producto, su unidad de medida y su
+        fotografía. La app puede reutilizarlos si vuelves a añadir el mismo
+        producto, por ejemplo al escanear de nuevo su código de barras.
       </p>
 
       <h3>Eliminar varias fichas a la vez</h3>
@@ -537,32 +594,39 @@
         marca las fichas que quieras eliminar. <strong>Seleccionar todos</strong>
         marca únicamente las fichas visibles con la búsqueda y el filtro
         actuales; no selecciona las que están ocultas. Después pulsa
-        <strong>Eliminar</strong> en la barra inferior y confirma.
+        <strong>Eliminar</strong> en la barra inferior y confirma en el aviso
+        «¿Quieres eliminar el producto seleccionado?» o «¿Quieres eliminar los
+        productos seleccionados?», según la cantidad.
       </p>
 
       <p>
-        La eliminación múltiple borra solo las fichas seleccionadas y sus
-        unidades. No borra el catálogo de productos, las fotografías, las
-        notificaciones ni los ajustes.
+        La eliminación múltiple borra solo las fichas seleccionadas, sus
+        unidades, sus notas y sus fechas de compra. No borra el catálogo de
+        productos, las fotografías, las notificaciones ni los ajustes.
       </p>
 
       <h3>Al consumir la última unidad</h3>
 
       <p>
-        Si reduces la cantidad de una ficha hasta cero, la aplicación muestra el
-        aviso «¿Eliminar producto?». Esa confirmación utiliza el mismo borrado
-        que <strong>Eliminar producto</strong>: elimina la ficha y, si era la
-        última de ese producto, también el producto y su fotografía. No es el
-        borrado de la papelera, que conserva el producto.
+        Si pulsas <strong>Consumir unidad</strong> en una ficha que está en la
+        cantidad mínima (una sola unidad), la aplicación muestra el aviso
+        «¿Eliminar producto?» con el texto «Has consumido la última unidad de
+        este producto.» y el botón <strong>Eliminar</strong>. Esa confirmación
+        utiliza el mismo borrado que <strong>Eliminar producto</strong>: elimina
+        la ficha y, si era la última de ese producto, también el producto y su
+        fotografía. No es el borrado de la papelera, que conserva el producto.
       </p>
 
       <h3>Eliminar fotografías</h3>
 
       <p>
-        La aplicación no tiene un botón para eliminar únicamente la fotografía de
-        un producto y conservar el producto. La fotografía local se elimina
-        cuando:
+        La aplicación permite eliminar la imagen de un producto sin eliminar el
+        producto. Para ello, edita la ficha, pulsa ‘Eliminar imagen’, confirma
+        la acción y guarda los cambios. La imagen local se elimina si ningún
+        otro producto sigue utilizándola.
       </p>
+
+      <p>Además, la fotografía local se elimina cuando:</p>
 
       <ul>
         <li>eliminas el producto al que pertenece (última ficha);</li>
@@ -583,21 +647,44 @@
         fotografías a Open Food Facts ni a ningún otro servidor.
       </p>
 
-      <h3>Eliminar notificaciones</h3>
+      <h3>Eliminar notas, fecha de compra, unidad y categorías</h3>
 
       <p>
-        Las notificaciones activas del centro no se pueden borrar directamente:
-        primero hay que archivarlas. Para eliminar una notificación archivada:
+        Las notas son texto libre y pueden contener datos personales. Para
+        eliminarlas, edita la ficha, borra su contenido y guarda los cambios;
+        también se eliminan al borrar la ficha. La fecha de compra puede quitarse
+        al editar la ficha y se elimina con ella. La unidad de medida se guarda
+        en el producto: se conserva mientras el producto exista y se elimina al
+        borrar el producto (última ficha con <strong>Eliminar producto</strong>)
+        o al borrar los datos de la aplicación o desinstalarla.
+      </p>
+
+      <p>
+        Las categorías se gestionan en <strong>Ajustes → Categorías</strong>. Las
+        predefinidas no se pueden eliminar ni renombrar (solo se puede cambiar
+        su icono). Una categoría personalizada solo se elimina si ningún
+        producto usa su etiqueta; si está en uso, la app pide cambiar antes esos
+        productos de categoría. Renombrar una categoría actualiza los productos
+        que la usan. Las definiciones de categorías se guardan en SQLite y se
+        eliminan al borrar los datos de la aplicación o desinstalarla.
+      </p>
+
+      <h3>Eliminar notificaciones y avisos</h3>
+
+      <p>
+        Las notificaciones activas no se pueden borrar directamente: primero hay
+        que archivarlas. Para eliminar una notificación archivada:
       </p>
 
       <ol>
         <li>
-          Abre <strong>Notificaciones</strong> y entra en la pestaña
-          <strong>Archivadas</strong>.
+          Abre <strong>Avisos</strong> y entra en la pestaña
+          <strong>Archivados</strong>.
         </li>
         <li>
-          Pulsa la papelera de la notificación y confirma <strong>Eliminar</strong>,
-          o pulsa <strong>Vaciar archivadas</strong> y confirma
+          Pulsa la papelera de la notificación y confirma con
+          <strong>Eliminar</strong> en el aviso «Eliminar aviso archivado», o
+          pulsa <strong>Vaciar archivados</strong> y confirma con
           <strong>Vaciar</strong>.
         </li>
       </ol>
@@ -605,8 +692,13 @@
       <p>
         El borrado es definitivo y solo afecta a las notificaciones archivadas.
         No elimina las notificaciones activas, los productos, las fichas, las
-        fotografías ni los ajustes. Las notificaciones archivadas se eliminan
-        automáticamente a los 15 días.
+        fotografías ni los ajustes. Los recordatorios archivados se eliminan
+        automáticamente a los 15 días. En cambio, si eliminas un aviso de
+        producto caducado archivado, la app lo oculta y conserva su estado
+        (título, texto, fecha de caducidad y marcas de lectura, archivo y
+        descarte) mientras exista la ficha para que no vuelva a aparecer; ese
+        estado se elimina al borrar la ficha, al borrar los datos de la app o al
+        desinstalarla.
       </p>
 
       <h3>Eliminar ubicaciones y recordatorios</h3>
@@ -620,24 +712,27 @@
       </p>
 
       <p>
-        El interruptor <strong>Activar notificaciones</strong> de Ajustes activa
-        o desactiva los recordatorios. Al desactivarlos, la app cancela los
-        avisos pendientes programados en el dispositivo; si el sistema no permite
-        cancelar alguno, se reintenta en la siguiente sincronización. La
-        configuración global y los días personalizados por ubicación se
-        conservan para cuando vuelvas a activarlos. Los cambios de fecha,
-        cantidad o ubicación de una ficha también hacen que la app vuelva a
-        sincronizar los avisos pendientes.
+        El interruptor <strong>Activar notificaciones</strong> de
+        <strong>Ajustes → Recordatorios</strong> activa o desactiva los
+        recordatorios. Al desactivarlos, la app cancela los avisos pendientes
+        programados en el dispositivo; si el sistema no permite cancelar alguno,
+        se reintenta en la siguiente sincronización. La configuración global y
+        los días personalizados por ubicación se conservan para cuando vuelvas a
+        activarlos. Los cambios de fecha, cantidad o ubicación de una ficha
+        también hacen que la app vuelva a sincronizar los avisos pendientes.
       </p>
 
-      <h3>Eliminar ajustes e idioma</h3>
+      <h3>Eliminar ajustes, tema e idioma</h3>
 
       <p>
-        Puedes cambiar el idioma, el horario, los días de antelación, los sonidos
-        y el estado de las notificaciones desde <strong>Ajustes</strong>. La
-        aplicación no incluye un botón para restablecer todos los ajustes a sus
-        valores iniciales. Para eliminarlos por completo hay que borrar los datos
-        de la aplicación desde Android o desinstalarla.
+        Puedes cambiar el idioma en <strong>Ajustes</strong>, el tema en
+        <strong>Ajustes → Apariencia</strong> y el horario, los días de
+        antelación, los sonidos y el estado de las notificaciones en
+        <strong>Ajustes → Recordatorios</strong>. El tema se guarda en
+        AsyncStorage con la clave <code>expirytracker.theme</code> (Sistema,
+        Claro u Oscuro). La aplicación no incluye un botón para restablecer
+        todos los ajustes a sus valores iniciales. Para eliminarlos por completo
+        hay que borrar los datos de la aplicación desde Android o desinstalarla.
       </p>
     </section>
 
@@ -662,21 +757,24 @@
           Repite la operación con otros filtros o búsquedas si hay fichas ocultas.
         </li>
         <li>
-          Ten en cuenta que este borrado múltiple solo elimina fichas. No elimina
-          los productos ni las fotografías. Si quieres eliminar también el
-          producto y su foto, no uses la papelera en su última ficha: abre esa
-          ficha, pulsa <strong>Editar producto</strong> y usa
+          Ten en cuenta que este borrado múltiple solo elimina fichas (con sus
+          notas y fechas de compra). No elimina los productos, sus unidades de
+          medida ni las fotografías. Si quieres eliminar también el producto y
+          su foto, no uses la papelera en su última ficha: abre esa ficha, pulsa
+          <strong>Editar ficha</strong> (o usa <strong>Eliminar producto</strong>
+          desde <strong>Detalle del producto</strong>) y elige
           <strong>Eliminar producto</strong>.
         </li>
       </ol>
 
       <p>
         Si ya has borrado todas las fichas de un producto con la papelera o en
-        lote, el registro del producto y su fotografía pueden permanecer en la
-        base local aunque ya no aparezcan en el inventario. La app los reutiliza
-        si vuelves a añadir el mismo producto con el mismo código de barras, pero
-        no ofrece una pantalla de catálogo para borrarlos por separado. Para
-        eliminarlos, borra los datos de la aplicación o desinstálala.
+        lote, el registro del producto (incluida su unidad de medida) y su
+        fotografía pueden permanecer en la base local aunque ya no aparezcan en
+        el inventario. La app los reutiliza si vuelves a añadir el mismo
+        producto con el mismo código de barras, pero no ofrece una pantalla de
+        catálogo para borrarlos por separado. Para eliminarlos, borra los datos
+        de la aplicación o desinstálala.
       </p>
 
       <p>Para borrar todo el almacenamiento local de una vez:</p>
@@ -687,8 +785,10 @@
           Android, entra en <strong>Aplicaciones → ExpiryTracker →
           Almacenamiento</strong> y pulsa <strong>Borrar datos</strong> (o
           «Borrar almacenamiento», según la versión de Android). Esta acción
-          elimina la base de datos, las fotografías, los ajustes, el historial de
-          notificaciones y las copias internas de la app.
+          elimina la base de datos (incluidos productos, fichas, notas,
+          categorías, avisos y registros de migración), las fotografías, los
+          ajustes, el historial de notificaciones y las copias internas de la
+          app.
         </li>
         <li>
           <strong>Desinstalar la aplicación.</strong> Android elimina normalmente
@@ -711,32 +811,45 @@
       <ul>
         <li>
           <strong>Productos y fotografías.</strong> Eliminar una ficha con la
-          papelera o en lote conserva el producto y su fotografía. Aunque se
-          eliminen todas las fichas de un producto, su registro y su imagen pueden
-          seguir en la base local. Para borrarlos, usa
+          papelera o en lote conserva el producto, su unidad de medida y su
+          fotografía; las notas y la fecha de compra se eliminan con la ficha.
+          Aunque se eliminen todas las fichas de un producto, su registro y su
+          imagen pueden seguir en la base local. Para borrarlos, usa
           <strong>Eliminar producto</strong> en la última ficha o borra los datos
           de la app.
         </li>
         <li>
-          <strong>Notificaciones.</strong> Eliminar productos o fichas no borra el
-          historial de notificaciones. Los avisos archivados permanecen hasta que
-          los elimines o hasta que venza su periodo de 15 días. Los avisos activos
-          no se eliminan por antigüedad: permanecen hasta que los archives (y,
-          desde ese momento, se aplica el plazo de 15 días) o hasta que borres los
-          datos de la app.
+          <strong>Notificaciones y avisos.</strong> Eliminar productos o fichas
+          no borra automáticamente el historial de notificaciones ni el estado
+          de los avisos de producto caducado. Los recordatorios archivados
+          permanecen hasta que los elimines o hasta que venza su periodo de 15
+          días. Los recordatorios activos no se eliminan por antigüedad:
+          permanecen hasta que los archives (y, desde ese momento, se aplica el
+          plazo de 15 días) o hasta que borres los datos de la app. El estado de
+          los avisos de producto caducado se conserva mientras exista la ficha
+          aunque el aviso se haya descartado, y se elimina al borrar la ficha,
+          los datos de la app o desinstalarla; no se elimina a los 15 días.
         </li>
         <li>
-          <strong>Ajustes, idioma, ubicaciones y recordatorios.</strong> Los
-          ajustes y el idioma permanecen hasta que borres los datos de la
-          aplicación o la desinstales. Las ubicaciones y los recordatorios pueden
-          eliminarse desde Ajustes en los casos indicados anteriormente.
+          <strong>Ajustes, tema, idioma, ubicaciones, categorías y
+          recordatorios.</strong> Los ajustes, el tema y el idioma permanecen
+          hasta que borres los datos de la aplicación o la desinstales. Las
+          ubicaciones, las categorías personalizadas sin productos asociados y
+          los recordatorios pueden eliminarse desde Ajustes en los casos
+          indicados anteriormente. Las categorías predefinidas permanecen hasta
+          que borres los datos de la app o la desinstales.
         </li>
         <li>
-          <strong>Copias internas de migración.</strong> Algunas actualizaciones
-          crean una copia verificada de la base de datos antes de modificarla.
-          Esa copia puede contener el inventario y no se elimina desde la
-          interfaz de la app. Se borra al borrar los datos de la aplicación o al
-          desinstalarla, y puede incluirse en las copias de seguridad de Android.
+          <strong>Copias y registros internos de migración.</strong> Algunas
+          actualizaciones crean una copia verificada de la base de datos antes
+          de modificarla (<code>expirytracker-backup-*.db</code>) y pueden
+          quedar registros en <code>migration_repairs</code> y
+          <code>migration_metadata_audit</code>. La copia puede contener el
+          inventario y los registros incluyen referencias a productos, códigos de
+          barras, metadatos y el nombre del archivo de copia. Nada de esto se
+          elimina desde la interfaz de la app: se borra al borrar los datos de
+          la aplicación o al desinstalarla, y puede incluirse en las copias de
+          seguridad de Android.
         </li>
         <li>
           <strong>Copias de seguridad de Android.</strong> Son independientes de
@@ -751,10 +864,12 @@
 
       <p>
         Al desinstalar ExpiryTracker, Android elimina normalmente los datos
-        internos de la aplicación: la base de datos SQLite, las fotografías, los
-        ajustes, el historial de notificaciones y las copias internas. También
-        puedes usar la opción <strong>Borrar datos</strong> de los ajustes de
-        Android para vaciar el almacenamiento de la app sin desinstalarla.
+        internos de la aplicación: la base de datos SQLite (incluidos productos,
+        fichas, notas, categorías, estado de avisos y registros de migración),
+        las fotografías, los ajustes, el tema, el historial de notificaciones y
+        las copias internas. También puedes usar la opción
+        <strong>Borrar datos</strong> de los ajustes de Android para vaciar el
+        almacenamiento de la app sin desinstalarla.
       </p>
 
       <p>
@@ -778,13 +893,15 @@
 
       <ul>
         <li>
-          la base de datos SQLite con el inventario, las ubicaciones, los
-          recordatorios y el historial de notificaciones;
+          la base de datos SQLite con el inventario, las notas, las categorías,
+          las ubicaciones, los recordatorios, el historial de notificaciones, el
+          estado de los avisos de productos caducados y los registros de
+          migración;
         </li>
         <li>las fotografías guardadas en los archivos internos de la app;</li>
         <li>
-          los ajustes, el idioma y el registro de avisos programados guardados en
-          AsyncStorage;
+          los ajustes, el idioma, el tema y el registro de avisos programados
+          guardados en AsyncStorage;
         </li>
         <li>las posibles copias internas de migración.</li>
       </ul>
@@ -813,10 +930,24 @@
       <p>
         Cuando usas la búsqueda de productos por código de barras, ExpiryTracker
         envía ese código a <code>world.openfoodfacts.org</code> mediante una
-        petición HTTPS. La petición incluye el código de barras en la propia URL.
+        petición HTTPS al endpoint
+        <code>https://world.openfoodfacts.org/api/v2/product</code>. La petición
+        incluye el código de barras en la propia URL, solicita los campos
+        <code>product_name,product_name_es,brands,image_url</code> (nombre,
+        nombre en español cuando esté disponible, marca y URL de la imagen) y se
+        identifica con la cabecera
+        <code>User-Agent: ExpiryTracker/1.1.0 (expirytracker.app@gmail.com)</code>.
+        La categoría no se solicita ni se recupera de Open Food Facts: se elige
+        manualmente en la aplicación. El correo de la cabecera
+        <code>User-Agent</code> es el correo de contacto de ExpiryTracker, no el
+        del usuario.
+      </p>
+
+      <p>
         ExpiryTracker no añade a esa petición ningún dato del inventario, ninguna
         cuenta de usuario ni ningún identificador del dispositivo o de la
-        instalación.
+        instalación. Como ocurre con cualquier solicitud HTTP, Open Food Facts
+        puede recibir la dirección IP y datos técnicos de la conexión.
       </p>
 
       <p>
@@ -856,10 +987,13 @@
 
       <ul>
         <li>
-          <strong>Inventario, fotografías, ubicaciones, recordatorios y
-          ajustes:</strong> permanecen en el dispositivo hasta que los elimines,
-          borres los datos de la aplicación o la desinstales, sin perjuicio de
-          las copias de seguridad de Android.
+          <strong>Inventario, notas, fotografías, categorías, ubicaciones,
+          recordatorios, tema y ajustes:</strong> permanecen en el dispositivo
+          hasta que los elimines, borres los datos de la aplicación o la
+          desinstales, sin perjuicio de las copias de seguridad de Android. Las
+          notas y la fecha de compra se eliminan con la ficha; el producto, su
+          unidad de medida y su fotografía se conservan si solo se elimina la
+          ficha.
         </li>
         <li>
           <strong>Notificaciones archivadas:</strong> se conservan 15 días desde
@@ -872,9 +1006,16 @@
           de 15 días. También desaparecen si borras los datos de la aplicación.
         </li>
         <li>
-          <strong>Copias internas de migración:</strong> permanecen hasta que
-          borres los datos de la aplicación o la desinstales. La app no las
-          elimina por separado.
+          <strong>Avisos de productos caducados:</strong> el estado asociado a la
+          ficha se conserva mientras esta exista, aunque el aviso se haya
+          descartado, para que no vuelva a aparecer. Se elimina al borrar la
+          ficha, al borrar los datos de la aplicación o al desinstalarla; no se
+          elimina a los 15 días.
+        </li>
+        <li>
+          <strong>Copias y registros internos de migración:</strong> permanecen
+          hasta que borres los datos de la aplicación o la desinstales. La app no
+          las elimina por separado.
         </li>
         <li>
           <strong>Caché de consultas:</strong> permanece en memoria hasta que se
@@ -921,8 +1062,9 @@
 
       <p>
         La única información que sale del dispositivo cuando usas las funciones
-        correspondientes es el código de barras consultado y la solicitud de la
-        imagen pública del producto a Open Food Facts, además de la apertura del
+        correspondientes es el código de barras y los campos públicos
+        solicitados a Open Food Facts (con la cabecera <code>User-Agent</code> de
+        la app), la solicitud de la imagen pública del producto y la apertura del
         formulario de comentarios cuando tú lo eliges.
       </p>
     </section>
@@ -951,7 +1093,7 @@
 
       <p>
         Esta página complementa la
-        <a href="privacy-policy.html">política de privacidad de ExpiryTracker</a>,
+        <a href="privacy-policy-ES.html">política de privacidad de ExpiryTracker</a>,
         que describe con más detalle el almacenamiento local, las copias de
         seguridad de Android, las consultas a Open Food Facts y el tratamiento de
         los comentarios enviados mediante Google Forms.
@@ -961,7 +1103,7 @@
     <footer>
       <p>
         ExpiryTracker ·
-        <a href="privacy-policy.html">Política de privacidad</a> ·
+        <a href="privacy-policy-ES.html">Política de privacidad</a> ·
         <a href="mailto:expirytracker.app@gmail.com">expirytracker.app@gmail.com</a>
       </p>
     </footer>
